@@ -6700,7 +6700,7 @@ window.openSubPanel = function(id){
             body = '<div class="sub-info-card">';
             body += '<div class="sub-info-row"><span>今天 ' + todayStr + '</span></div>';
             if(preset.type === 'toggle'){
-                var toggleOn = todayVal === true || (typeof todayVal === 'object' && todayVal.on);
+                var toggleOn = (todayVal === true) || (typeof todayVal === 'object' && todayVal.on === true);
                 body += '<div style="display:flex;align-items:center;gap:12px;margin-top:10px;">';
                 body += '<button data-toggle="1" onclick="dashSetToggle(' + idx + ')" style="flex:1;padding:14px;border:2px solid ' + (toggleOn ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (toggleOn ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:12px;font-size:0.95rem;color:' + (toggleOn ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + (toggleOn ? '✅ 已标记' : '点击标记') + '</button>';
                 body += '</div>';
@@ -7039,7 +7039,7 @@ window.dashSetToggle = function(idx){
     var wasOn = (cur === true || (typeof cur === 'object' && cur.on));
     var on = !wasOn;
     if(on){ g.log[g.label] = { on: true, date: g.todayStr }; }
-    else { g.log[g.label] = { on: false, date: g.todayStr }; }
+    else { g.log[g.label] = { on: false, date: g.todayStr }; if(g.item) g.item.val = { on: false, date: g.todayStr }; }
     window._dashAfterSave(g.label);
     var panelBody = document.getElementById('sub-panel-body');
     if(panelBody){
