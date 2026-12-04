@@ -6830,8 +6830,7 @@ window.deletePeriodRecord = function(startDate){
         openSubPanel('history');
         renderPeriodCalendar(getLastPeriod(), getEffectiveSettings());
     } else {
-        periodCalendarYear = null; periodCalendarMonth = null;
-        renderPeriodTracker();
+        
     }
 };
 
@@ -6877,7 +6876,8 @@ window.savePeriodEdit = function(oldStart){
     saveData();
     try { localStorage.setItem(curDataKey(), JSON.stringify(DATA)); } catch(e){}
     if(sb && cloudSpace){ cloudPushTombstone(); sb.from("period_records").update({ start: newStart, duration: newDur }).eq("start", oldStart).eq("couple_id", cloudSpace.couple_id); }
-    openSubPanel("history"); periodCalendarYear = null; periodCalendarMonth = null; renderPeriodTracker();
+    DATA._settingsDirty = true;
+    openSubPanel("history");
 };
 
 window.INTELLIGENT_PRESETS = {
