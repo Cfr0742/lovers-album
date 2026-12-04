@@ -7072,8 +7072,7 @@ window.dashSetSeg = function(idx, optIdx){
     if(isToggle){
         delete existing.seg;
         if(Object.keys(existing).filter(function(k){return k!=='date'}).length === 0){
-            delete g.log[g.label];
-            if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
+            g.log[g.label] = { _cleared: true, date: g.todayStr };
         } else {
             existing.date = g.todayStr;
             g.log[g.label] = existing;
@@ -7118,8 +7117,7 @@ window.dashSetEmoji = function(idx, optIdx){
     if(isToggle){
         delete existing.emoji;
         if(Object.keys(existing).filter(function(k){return k!=='date'}).length === 0){
-            delete g.log[g.label];
-            if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
+            g.log[g.label] = { _cleared: true, date: g.todayStr };
         } else {
             existing.date = g.todayStr;
             g.log[g.label] = existing;
@@ -7175,7 +7173,7 @@ window.dashSaveNumber = function(idx){
     var g = window._dashGetLogObj(idx); if(!g || !input) return;
     var val = input.value.trim();
     if(val){ g.log[g.label] = { value: val, date: g.todayStr }; }
-    else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
+    else { g.log[g.label] = { _cleared: true, date: g.todayStr }; }
     window._dashAfterSave(g.label);
     _dashShowToast(val ? '✅ 已保存' : '❌ 已清除');
 };
@@ -7200,9 +7198,7 @@ window.dashSetMulti = function(idx, fieldIdx, optIdx){
 
         if(Object.keys(existing).filter(function(k){return k!=='date'}).length === 0){
 
-            delete g.log[g.label];
-
-            if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
+            g.log[g.label] = { _cleared: true, date: g.todayStr };
 
         } else {
 
@@ -7243,7 +7239,7 @@ window.dashSaveTextarea = function(idx){
     var g = window._dashGetLogObj(idx); if(!g || !input) return;
     var val = input.value.trim();
     if(val){ g.log[g.label] = { text: val, date: g.todayStr }; }
-    else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
+    else { g.log[g.label] = { _cleared: true, date: g.todayStr }; }
     window._dashAfterSave(g.label);
     _dashShowToast(val ? '✅ 已保存' : '❌ 已清除');
 };
@@ -7252,7 +7248,7 @@ window.dashSaveText = function(idx){
     var g = window._dashGetLogObj(idx); if(!g || !input) return;
     var val = input.value.trim();
     if(val){ g.log[g.label] = val; }
-    else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
+    else { g.log[g.label] = { _cleared: true, date: g.todayStr }; }
     window._dashAfterSave(g.label);
     _dashShowToast(val ? '✅ 已保存' : '❌ 已清除');
 };
@@ -7280,25 +7276,20 @@ window._dashShowToast = function(msg){
 };
 
 
-
 window.dashClearCustom = function(idx){
 
     if(!confirm('确定清除今天这项的记录吗？')) return;
 
     var g = window._dashGetLogObj(idx); if(!g) return;
 
-    delete g.log[g.label];
-
-    if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
+    g.log[g.label] = { _cleared: true, date: g.todayStr };
 
     window._dashAfterSave(g.label);
 
     window._dashShowToast('🗑️ 今日记录已清除');
 
 
-
 };
-
 
 
 window._dashRenderHistory = function(label, days){
