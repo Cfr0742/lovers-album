@@ -48,10 +48,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     --theme-tint-d: rgba(206,183,255,0.45);
     --theme-light: #fce4ec;
     --theme-bg: #fff5f7;
-    --theme-bg-grad: radial-gradient(120% 90% at 10% 0%, #ffe4ec 0%, rgba(255,228,236,0) 55%), radial-gradient(100% 80% at 95% 15%, #ffe9ee 0%, rgba(255,233,238,0) 50%), linear-gradient(160deg, #fff5f7 30%, #ffeef3 100%);
+    --theme-bg-grad: radial-gradient(120% 90% at 10% 0%, #ffe4ec 0%, rgba(255,228,236,0) 55%), radial-gradient(100% 80% at 95% 15%, #ffe9ee 0%, rgba(255,233,238,0) 50%), linear-gradient(160deg, #FFFBF7 30%, #FFEFD5 100%);
     --theme-blob: radial-gradient(circle at 15% 18%, rgba(255,182,205,0.85) 0%, rgba(255,182,205,0) 30%), radial-gradient(circle at 82% 20%, rgba(255,161,199,0.7) 0%, rgba(255,161,199,0) 26%), radial-gradient(circle at 65% 78%, rgba(255,205,164,0.6) 0%, rgba(255,205,164,0) 26%), radial-gradient(circle at 28% 82%, rgba(206,183,255,0.6) 0%, rgba(206,183,255,0) 28%), radial-gradient(circle at 50% 50%, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 100%);
     --theme-blob-2: radial-gradient(circle at 88% 72%, rgba(255,140,180,0.55) 0%, rgba(255,140,180,0) 22%), radial-gradient(circle at 8% 62%, rgba(255,224,180,0.5) 0%, rgba(255,224,180,0) 24%), radial-gradient(circle at 55% 18%, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 60%);
-    --theme-card: #ffffff;
+    --theme-card: rgba(255,255,255,0.78);
     --theme-text: #4a3040;
     --theme-sub: #9e7d8b;
     --theme-accent: #ec407a;
@@ -59,7 +59,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     --tab-active: #f06292;
     --bubble-left: #fff;
     --bubble-right: #b3e5fc;
-    --shadow: 0 2px 12px rgba(200, 150, 160, 0.15);
+    --shadow: 0 8px 24px rgba(255, 181, 197, 0.22);
 }
 
 body.theme-blue {
@@ -335,7 +335,7 @@ body::after {
     margin: 8px 4px 6px;
     padding: 24px 18px 18px;
     text-align: center;
-    border-radius: 34px;
+    border-radius: 28px;
     position: relative;
     overflow: hidden;
     color: var(--theme-text);
@@ -438,7 +438,7 @@ body::after {
 .home-entry-card {
     display: flex; justify-content: space-between; align-items: center;
     margin: 0 4px 8px; padding: 14px 16px;
-    border-radius: 18px;
+    border-radius: 20px;
     background: linear-gradient(145deg, rgba(255,255,255,0.3), rgba(255,255,255,0.08));
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
@@ -491,7 +491,7 @@ body::after {
     background: linear-gradient(145deg, rgba(255,255,255,0.32), rgba(255,255,255,0.08));
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    border-radius: 16px;
+    border-radius: 20px;
     padding: 16px;
     border: 1px solid rgba(255,255,255,0.6);
     box-shadow: 0 10px 22px -8px rgba(0,0,0,0.12), inset 2px 2px 8px rgba(255,255,255,0.7), inset -3px -4px 8px rgba(120,100,140,0.1);
@@ -991,7 +991,7 @@ body::after {
 }
 .chat-msg .bubble {
     padding: 10px 14px;
-    border-radius: 16px;
+    border-radius: 20px;
     font-size:0.9rem;
     line-height:1.45;
     word-break: break-all;
@@ -1172,7 +1172,7 @@ body::after {
     background: linear-gradient(145deg, rgba(255,255,255,0.34), rgba(180,200,255,0.18));
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    border-radius: 18px;
+    border-radius: 20px;
     margin-bottom: 14px;
     border: 1px solid rgba(255,255,255,0.6);
     box-shadow: 0 10px 22px -8px rgba(0,0,0,0.12), inset 2px 2px 8px rgba(255,255,255,0.7), inset -3px -4px 8px rgba(120,100,150,0.1);
@@ -1381,7 +1381,7 @@ body.no-glass * {
 
 /* ===== 贴心 Tab ===== */
 .period-page { padding: 12px 16px 12px; overflow-y: hidden; flex: 1; display: flex; flex-direction: column; gap: 8px; }
-.period-phase-card { border-radius: 16px; padding: 12px 16px; text-align: center; color: #fff; position: relative; overflow: hidden; }
+.period-phase-card { border-radius: 20px; padding: 12px 16px; text-align: center; color: #fff; position: relative; overflow: hidden; }
 .period-phase-card.phase-period { background: linear-gradient(135deg, #f06292, #e91e63); }
 .period-phase-card.phase-safe { background: linear-gradient(135deg, #81c784, #43a047); }
 .period-phase-card.phase-fertile { background: linear-gradient(135deg, #ba68c8, #8e24aa); }
@@ -1411,7 +1411,7 @@ body.no-glass * {
     background: linear-gradient(145deg, rgba(255,205,220,0.45), rgba(255,255,255,0.10));
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
-    border-radius: 18px;
+    border-radius: 20px;
     padding: 10px;
     border: 1px solid rgba(255,255,255,0.6);
     box-shadow: 0 10px 22px -8px rgba(0,0,0,0.12), inset 2px 2px 8px rgba(255,255,255,0.7), inset -3px -4px 8px rgba(160,100,130,0.18);
@@ -1470,7 +1470,7 @@ body.no-glass * {
     background: linear-gradient(145deg, rgba(255,215,225,0.42), rgba(255,255,255,0.10));
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
-    border-radius: 18px;
+    border-radius: 20px;
     padding: 16px;
     border: 1px solid rgba(255,255,255,0.6);
     box-shadow: 0 10px 22px -8px rgba(0,0,0,0.12), inset 2px 2px 8px rgba(255,255,255,0.7), inset -3px -4px 8px rgba(160,100,130,0.18);
@@ -1513,7 +1513,7 @@ body.no-glass * {
     background: linear-gradient(145deg, rgba(255,220,230,0.40), rgba(255,255,255,0.10));
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
-    border-radius: 18px;
+    border-radius: 20px;
     padding: 16px;
     border: 1px solid rgba(255,255,255,0.6);
     box-shadow: 0 10px 22px -8px rgba(0,0,0,0.12), inset 2px 2px 8px rgba(255,255,255,0.7), inset -3px -4px 8px rgba(160,100,130,0.18);
@@ -1622,7 +1622,7 @@ body.no-glass * {
     background: linear-gradient(145deg, rgba(255,255,255,0.55), rgba(255,255,255,0.12));
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
-    border-radius: 18px;
+    border-radius: 20px;
     box-shadow:0 8px 30px rgba(0,0,0,0.2), inset 1px 1px 4px rgba(255,255,255,0.8);
     padding:12px; z-index:99999; width:280px; max-height:340px; overflow-y:auto;
     border: 1px solid rgba(255,255,255,0.6);
@@ -1666,6 +1666,101 @@ body.no-glass * {
 .custom-select-menu .add-option-row input { flex:1; padding:4px 6px; border:1px solid rgba(255,255,255,0.6); border-radius:4px; font-size:13px; min-width:0; background: rgba(255,255,255,0.35); }
 .custom-select-menu .add-option-row input:first-child { width:46px; flex:none; text-align:center; }
 .custom-select-menu .add-option-row button { padding:4px 8px; background:#f48fb1; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:13px; }
+
+/* ===== 美化新增动画 ===== */
+@keyframes heartPop {
+    0% { transform: translateY(0) scale(0.5); opacity: 0; }
+    40% { transform: translateY(-8px) scale(1.2); opacity: 1; }
+    100% { transform: translateY(-12px) scale(0.8); opacity: 0; }
+}
+@keyframes tabPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+@keyframes countUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@keyframes periodBreathe {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 138, 0.5); }
+    50% { box-shadow: 0 0 0 8px rgba(255, 107, 138, 0); }
+}
+@keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Tab 选中图标爱心 */
+.tab-item.active .tab-icon::after {
+    content: '💕';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    animation: heartPop 1.2s ease-out infinite;
+}
+.tab-item.active .tab-icon {
+    color: var(--theme-deep) !important;
+    animation: tabPulse 0.4s ease-out;
+}
+.tab-item .tab-icon {
+    position: relative;
+    display: inline-block;
+    transition: all 0.25s ease;
+}
+
+/* Tab Bar 毛玻璃背景 */
+.bottom-tab-bar {
+    background: rgba(255,255,255,0.72) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(1.2) !important;
+    backdrop-filter: blur(20px) saturate(1.2) !important;
+    border-top: 1px solid rgba(255,181,197,0.25);
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* together 数字滚动动画 */
+.together-num {
+    animation: countUp 0.8s ease-out;
+}
+
+/* 首页卡片入场 */
+.home-entry-card {
+    animation: slideUp 0.5s ease-out both;
+}
+.home-entry-card:nth-child(1) { animation-delay: 0.1s; }
+.home-entry-card:nth-child(2) { animation-delay: 0.15s; }
+.home-entry-card:nth-child(3) { animation-delay: 0.2s; }
+.home-entry-card:nth-child(4) { animation-delay: 0.25s; }
+.home-entry-card:nth-child(5) { animation-delay: 0.3s; }
+.home-entry-card:nth-child(6) { animation-delay: 0.35s; }
+
+/* 仪表盘卡片悬停 */
+.dash-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.dash-card:active {
+    transform: scale(0.96);
+}
+
+/* 日历今天脉动 */
+.calendar-day.today {
+    animation: periodBreathe 2s ease-in-out infinite;
+}
+
+/* entry-card 悬停 */
+.home-entry-card:hover {
+    transform: translateY(-2px);
+}
+.home-entry-card:active {
+    transform: translateY(0);
+}
+
 </style>
 </head>
 <body onload="initApp()">
@@ -6908,6 +7003,20 @@ window.INTELLIGENT_PRESETS = {
     '其他用药': {
         type: 'text',
         placeholder: '简述如：阿莫西林 0.5g'
+    },
+    '睡眠质量': {
+        type: 'seg',
+        options: ['很好', '好', '一般', '差'],
+        placeholder: '怎么差的？（可选）'
+    },
+    '今日食欲': {
+        type: 'seg',
+        options: ['想吃', '正常', '吃不下'],
+        placeholder: '备注（可选）'
+    },
+    '排卵日标记': {
+        type: 'toggle',
+        note: '今天测到排卵了？标记后预测更准'
     },
     '自由备注': {
         type: 'textarea',
