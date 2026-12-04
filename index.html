@@ -1761,6 +1761,17 @@ body.no-glass * {
     transform: translateY(0);
 }
 
+
+.profile-section-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--theme-deep, #FF6B8A);
+    padding: 16px 20px 6px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
 </style>
 </head>
 <body onload="initApp()">
@@ -1990,6 +2001,76 @@ body.no-glass * {
                         <div class="profile-header-acct" id="profile-header-acct"></div>
                     </div>
                     <span class="profile-header-arrow" onclick="event.stopPropagation();openProfileSub('account')">〉</span>
+                </div>
+
+                <div class="profile-section-title">💞 情侣</div>
+                <div class="settings-list">
+                    <div class="settings-item" onclick="openPeriodPlusMenu(event)">
+                        <span class="settings-item-icon">🔗</span>
+                        <span class="settings-item-text">情侣配对</span>
+                        <span class="settings-item-arrow">〉</span>
+                    </div>
+                </div>
+
+                <div class="profile-section-title">📅 纪念日</div>
+                <div class="settings-list">
+                    <div class="settings-item" onclick="openProfileSub('date')">
+                        <span class="settings-item-icon">💖</span>
+                        <span class="settings-item-text">恋爱起始日期</span>
+                        <span class="settings-item-arrow">〉</span>
+                    </div>
+                </div>
+
+                <div class="profile-section-title">🎨 外观</div>
+                <div class="settings-list">
+                    <div class="settings-item" onclick="openProfileSub('general')">
+                        <span class="settings-item-icon">🎨</span>
+                        <span class="settings-item-text">主题颜色 / 背景图片</span>
+                        <span class="settings-item-arrow">〉</span>
+                    </div>
+                </div>
+
+                <div class="profile-section-title">🌸 贴心设置</div>
+                <div class="settings-list">
+                    <div class="settings-item" onclick="openPeriodSettings()">
+                        <span class="settings-item-icon">⚙️</span>
+                        <span class="settings-item-text">周期 / 经期天数 / 智能预测</span>
+                        <span class="settings-item-arrow">〉</span>
+                    </div>
+                </div>
+
+                <div class="profile-section-title">🔒 隐私与数据</div>
+                <div class="settings-list">
+                    <div class="settings-item" onclick="openProfileSub('privacy')">
+                        <span class="settings-item-icon">🔒</span>
+                        <span class="settings-item-text">页面密码</span>
+                        <span class="settings-item-arrow">〉</span>
+                    </div>
+                    <div class="settings-item" onclick="openProfileSub('data')">
+                        <span class="settings-item-icon">📦</span>
+                        <span class="settings-item-text">数据导入 / 导出 / 分享</span>
+                        <span class="settings-item-arrow">〉</span>
+                    </div>
+                </div>
+
+                <div class="profile-section-title">🤖 AI</div>
+                <div class="settings-list">
+                    <div class="settings-item" onclick="openAiKeyDialog()">
+                        <span class="settings-item-icon">🔑</span>
+                        <span class="settings-item-text">AI API 密钥</span>
+                        <span class="settings-item-arrow">〉</span>
+                    </div>
+                </div>
+
+                <div class="profile-section-title">👤 账号</div>
+                <div class="settings-list">
+                    <div class="settings-item" onclick="openProfileSub('account')">
+                        <span class="settings-item-icon">🔄</span>
+                        <span class="settings-item-text">切换账号 / 注销</span>
+                        <span class="settings-item-arrow">〉</span>
+                    </div>
+                </div>
+            </div>>
                 </div>
                 <div class="settings-list">
                     <div class="settings-item" onclick="openProfileSub('settings')">
