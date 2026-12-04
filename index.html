@@ -7039,7 +7039,7 @@ window.dashSetToggle = function(idx){
     var wasOn = (cur === true || (typeof cur === 'object' && cur.on));
     var on = !wasOn;
     if(on){ g.log[g.label] = { on: true, date: g.todayStr }; }
-    else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
+    else { g.log[g.label] = { on: false, date: g.todayStr }; }
     window._dashAfterSave(g.label);
     var panelBody = document.getElementById('sub-panel-body');
     if(panelBody){
