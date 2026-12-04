@@ -7015,6 +7015,12 @@ window._dashGetDisplayValue = function(label, raw){
     if(preset.type === 'number') return (raw.value || '') + (preset.unit || '');
     if(preset.type === 'tags') return (raw.tags || []).join(' ');
     if(preset.type === 'multi'){
+        var ordered = [];
+        for(var fi = 0; fi < (preset.fields || []).length; fi++){
+            var fk = 'f_' + fi;
+            if(raw[fk]) ordered.push(raw[fk]);
+        }
+        if(ordered.length) return ordered.join(' ');
         var parts = [];
         for(var k in raw){ if(k !== 'date' && raw[k]) parts.push(raw[k]); }
         return parts.join(' ');
