@@ -3020,7 +3020,7 @@ function cloudSyncNow(){
                 if(cloudSettings.periodAutoCycle != null){ DATA.periodAutoCycle = cloudSettings.periodAutoCycle; }
                 if(cloudSettings.periodAutoDuration != null){ DATA.periodAutoDuration = cloudSettings.periodAutoDuration; }
                 // 仪表盘自定义项
-                try { if(cloudSettings.dashboardItems){ DATA.dashboardItems = cloudSettings.dashboardItems; } } catch(e){}
+                try { if(cloudSettings.dashboardItems){ var _ci=cloudSettings.dashboardItems||[]; var _di=DATA.dashboardItems||[]; var _seen={}; var _merged=[]; _di.forEach(function(it){ if(it && it.label && !_seen[it.label]){ _seen[it.label]=true; _merged.push(it); } }); _ci.forEach(function(it){ if(it && it.label && !_seen[it.label]){ _seen[it.label]=true; _merged.push(it); } }); DATA.dashboardItems=_merged; } } catch(e){}
                 try { if(cloudSettings.dashboardLogs){
                     var _cl = cloudSettings.dashboardLogs || {};
                     var _dl = DATA.dashboardLogs || {};
