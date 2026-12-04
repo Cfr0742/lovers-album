@@ -6899,6 +6899,24 @@ window.INTELLIGENT_PRESETS = {
         options: ['无', '轻', '中', '重', '难以忍受'],
         placeholder: '备注（可选）'
     },
+    '流血量': {
+        type: 'seg',
+        title: '流血量追踪',
+        emoji: '🩸',
+        options: ['🩸', '🩸🩸', '🩸🩸🩸', '🩸🩸🩸🩸'],
+        labels: ['少量', '正常', '较多', '大量'],
+        hint: '根据护垫用量大致判断',
+        factor: 0.03
+    },
+    '血色': {
+        type: 'seg',
+        title: '血色记录',
+        emoji: '🎨',
+        options: ['鲜红', '暗红有血块', '淡红', '棕褐色'],
+        labels: ['鲜红', '暗红有血块', '淡红', '棕褐色'],
+        hint: '鲜红正常，暗红可能有淤积',
+        factor: 0.02
+    },
     '时差': {
         type: 'toggle',
         note: '今天跨时区了？标记用于修正预测'
@@ -6932,6 +6950,8 @@ window.openAddPanel = function(){
         {emoji: '🥗', label: '饮食'},
         {emoji: '🏃', label: '运动'},
         {emoji: '🩸', label: '痛经程度'},
+        {emoji: '🩸', label: '流血量'},
+        {emoji: '🎨', label: '血色'},
         {emoji: '✈️', label: '时差'},
         {emoji: '💉', label: '疫苗/手术'},
         {emoji: '💊', label: '其他用药'},
