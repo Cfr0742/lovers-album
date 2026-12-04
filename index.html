@@ -7036,10 +7036,22 @@ window._dashAfterSave = function(label){
 window.dashSetToggle = function(idx){
     var g = window._dashGetLogObj(idx); if(!g) return;
     var cur = g.log[g.label];
-    var on = !(cur === true || (typeof cur === 'object' && cur.on));
+    var wasOn = (cur === true || (typeof cur === 'object' && cur.on));
+    var on = !wasOn;
     if(on){ g.log[g.label] = { on: true, date: g.todayStr }; }
     else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
-
+    window._dashAfterSave(g.label);
+    var panelBody = document.getElementById('sub-panel-body');
+    if(panelBody){
+        var toggleBtn = panelBody.querySelector('button[data-toggle]');
+        if(toggleBtn){
+            toggleBtn.style.borderColor = on ? '#ff6b81' : 'var(--theme-tint-m)';
+            toggleBtn.style.background = on ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)';
+            toggleBtn.style.color = on ? '#ff6b81' : 'inherit';
+            toggleBtn.style.fontWeight = on ? 'bold' : 'normal';
+        }
+    }
+    _dashShowToast(on ? '✅ 已开启' : '❌ 已关闭');
 };
 window.dashSetSeg = function(idx, optIdx){
     var g = window._dashGetLogObj(idx); if(!g) return;
@@ -7149,27 +7161,13 @@ window.dashToggleTag = function(idx, optIdx){
     _dashShowToast(wasSelected ? '❌ 已移除' : '✅ 已添加');
 };
 window.dashSaveNumber = function(idx){
-
     var input = document.getElementById('dash-number-input');
-
     var g = window._dashGetLogObj(idx); if(!g || !input) return;
-
     var val = input.value.trim();
-
-    if(val){
-
-        g.log[g.label] = { value: val, date: g.todayStr };
-
-    } else {
-
-        delete g.log[g.label];
-
-        if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
-
-    }
-
-
-
+    if(val){ g.log[g.label] = { value: val, date: g.todayStr }; }
+    else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
+    window._dashAfterSave(g.label);
+    _dashShowToast(val ? '✅ 已保存' : '❌ 已清除');
 };
 window.dashSetMulti = function(idx, fieldIdx, optIdx){
 
@@ -7236,7 +7234,8 @@ window.dashSaveTextarea = function(idx){
     var val = input.value.trim();
     if(val){ g.log[g.label] = { text: val, date: g.todayStr }; }
     else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
-
+    window._dashAfterSave(g.label);
+    _dashShowToast(val ? '✅ 已保存' : '❌ 已清除');
 };
 window.dashSaveText = function(idx){
     var input = document.getElementById('dash-text-input');
@@ -7244,7 +7243,8 @@ window.dashSaveText = function(idx){
     var val = input.value.trim();
     if(val){ g.log[g.label] = val; }
     else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
-
+    window._dashAfterSave(g.label);
+    _dashShowToast(val ? '✅ 已保存' : '❌ 已清除');
 };
 
 window._dashShowToast = function(msg){
@@ -7283,7 +7283,7 @@ window.dashClearCustom = function(idx){
 
     window._dashAfterSave(g.label);
 
-    window._dashShowToast('已清除');
+    window._dashShowToast('🗑️ 今日记录已清除');
 
 
 
