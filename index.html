@@ -3839,7 +3839,6 @@ window.getPhaseInfo = function(phase, day, settings){
     return r;
 };
 
-
 window.calcPredictionAdjustment = function(settings){
     var adjustments = [];
     var logs = DATA.dashboardLogs || {};
@@ -6573,8 +6572,7 @@ window.renderDashboard = function(lastPeriod, settings, nextPeriod, phaseData){
     var customItems = DATA.dashboardItems || [];
     for(var i = 0; i < customItems.length; i++){
         var item = customItems[i];
-        var _t = new Date(); var _ts = _t.getFullYear()+'-'+pad(_t.getMonth()+1)+'-'+pad(_t.getDate()); var _todayVal = (DATA.dashboardLogs && DATA.dashboardLogs[_ts] && DATA.dashboardLogs[_ts][item.label]) || item.val || '';
-        html += '<div class="dash-circle dash-custom" data-custom-idx="' + i + '" onclick="openSubPanel(\'custom_' + i + '\')" ontouchstart="dashTouchStart(event,' + i + ')" ontouchend="dashTouchEnd(event)" oncontextmenu="event.preventDefault();deleteDashboardItem(' + i + ');return false;"><span class="emoji">' + item.emoji + '</span><span class="num">' + (_todayVal || '') + '</span><span class="lbl">' + item.label + '</span></div>';
+                html += '<div class="dash-circle dash-custom" data-custom-idx="' + i + '" onclick="openSubPanel(\'custom_' + i + '\')" ontouchstart="dashTouchStart(event,' + i + ')" ontouchend="dashTouchEnd(event)" oncontextmenu="event.preventDefault();deleteDashboardItem(' + i + ');return false;"><span class="emoji">' + item.emoji + '</span><span class="lbl">' + item.label + '</span></div>';
     }
     container.innerHTML = html;
 };
@@ -6704,7 +6702,7 @@ window.openSubPanel = function(id){
             if(preset.type === 'toggle'){
                 var toggleOn = todayVal === true || (typeof todayVal === 'object' && todayVal.on);
                 body += '<div style="display:flex;align-items:center;gap:12px;margin-top:10px;">';
-                body += '<button onclick="dashSetToggle(' + idx + ')" style="flex:1;padding:14px;border:2px solid ' + (toggleOn ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (toggleOn ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:12px;font-size:0.95rem;color:' + (toggleOn ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + (toggleOn ? '✅ 已标记' : '点击标记') + '</button>';
+                body += '<button data-toggle="1" onclick="dashSetToggle(' + idx + ')" style="flex:1;padding:14px;border:2px solid ' + (toggleOn ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (toggleOn ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:12px;font-size:0.95rem;color:' + (toggleOn ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + (toggleOn ? '✅ 已标记' : '点击标记') + '</button>';
                 body += '</div>';
                 if(preset.note) body += '<div style="font-size:0.75rem;color:#999;margin-top:8px;">' + preset.note + '</div>';
                 if(toggleOn && preset.warning) body += '<div style="background:rgba(255,87,34,0.1);color:#d84315;padding:10px;border-radius:8px;font-size:0.8rem;margin-top:10px;">' + preset.warning + '</div>';
@@ -6712,7 +6710,7 @@ window.openSubPanel = function(id){
                 body += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">';
                 for(var si = 0; si < preset.options.length; si++){
                     var segSel = (todayVal === preset.options[si]) || (typeof todayVal === 'object' && todayVal.seg === preset.options[si]);
-                    body += '<button onclick="dashSetSeg(' + idx + ',' + si + ')" style="padding:10px 16px;border:2px solid ' + (segSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (segSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:20px;font-size:0.85rem;color:' + (segSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + preset.options[si] + '</button>';
+                    body += '<button data-opt="' + si + '" onclick="dashSetSeg(' + idx + ',' + si + ')" style="padding:10px 16px;border:2px solid ' + (segSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (segSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:20px;font-size:0.85rem;color:' + (segSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + preset.options[si] + '</button>';
                 }
                 body += '</div>';
                 var segNote = (typeof todayVal === 'object' && todayVal.note) ? escapeHtml(todayVal.note) : '';
@@ -6724,7 +6722,7 @@ window.openSubPanel = function(id){
                 body += '<div style="display:flex;gap:10px;margin-top:10px;justify-content:center;">';
                 for(var ei = 0; ei < preset.options.length; ei++){
                     var emoSel = curEmoji === preset.options[ei];
-                    body += '<button onclick="dashSetEmoji(' + idx + ',' + ei + ')" style="width:50px;height:50px;border:2px solid ' + (emoSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (emoSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:50%;font-size:1.5rem;cursor:pointer;">' + preset.options[ei] + '</button>';
+                    body += '<button data-opt="' + ei + '" onclick="dashSetEmoji(' + idx + ',' + ei + ')" style="width:50px;height:50px;border:2px solid ' + (emoSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (emoSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:50%;font-size:1.5rem;cursor:pointer;">' + preset.options[ei] + '</button>';
                 }
                 body += '</div>';
                 var emoNote = (typeof todayVal === 'object' && todayVal.note) ? escapeHtml(todayVal.note) : '';
@@ -6735,7 +6733,7 @@ window.openSubPanel = function(id){
                 body += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">';
                 for(var ti = 0; ti < preset.options.length; ti++){
                     var tagSel = curTags.indexOf(preset.options[ti]) >= 0;
-                    body += '<button onclick="dashToggleTag(' + idx + ',' + ti + ')" style="padding:8px 14px;border:2px solid ' + (tagSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (tagSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:16px;font-size:0.8rem;color:' + (tagSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + preset.options[ti] + '</button>';
+                    body += '<button data-tag="' + ti + '" onclick="dashToggleTag(' + idx + ',' + ti + ')" style="padding:8px 14px;border:2px solid ' + (tagSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (tagSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:16px;font-size:0.8rem;color:' + (tagSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + preset.options[ti] + '</button>';
                 }
                 body += '</div>';
                 var tagNote = (typeof todayVal === 'object' && todayVal.note) ? escapeHtml(todayVal.note) : '';
@@ -6752,11 +6750,11 @@ window.openSubPanel = function(id){
                 var multiData = (typeof todayVal === 'object' && !todayVal.emoji && !todayVal.seg && !todayVal.tags) ? todayVal : {};
                 for(var fi = 0; fi < preset.fields.length; fi++){
                     var field = preset.fields[fi];
-                    body += '<div style="margin-top:10px;"><div style="font-size:0.8rem;color:#888;margin-bottom:4px;">' + field.key + '</div>';
+                    body += '<div style="margin-top:10px;"><div style="font-size:0.8rem;color:#888;margin-bottom:4px;">' + (field.label || field.key) + '</div>';
                     body += '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
                     for(var foi = 0; foi < field.options.length; foi++){
                         var fieldSel = multiData['f_' + fi] === field.options[foi];
-                        body += '<button onclick="dashSetMulti(' + idx + ',' + fi + ',' + foi + ')" style="padding:8px 14px;border:2px solid ' + (fieldSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (fieldSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:16px;font-size:0.8rem;color:' + (fieldSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + field.options[foi] + '</button>';
+                        body += '<button data-field="' + fi + '" data-opt="' + foi + '" onclick="dashSetMulti(' + idx + ',' + fi + ',' + foi + ')" style="padding:8px 14px;border:2px solid ' + (fieldSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (fieldSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:16px;font-size:0.8rem;color:' + (fieldSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + field.options[foi] + '</button>';
                     }
                     body += '</div></div>';
                 }
@@ -6768,12 +6766,14 @@ window.openSubPanel = function(id){
             } else {
                 body += '<div style="display:flex;gap:8px;margin-top:10px;"><input id="dash-text-input" value="' + escapeHtml(typeof todayVal === 'string' ? todayVal : '') + '" placeholder="输入内容" style="flex:1;padding:10px 14px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.9rem;background:rgba(255,255,255,0.6);outline:none;" onkeydown="if(event.key===\'Enter\'){dashSaveText(' + idx + ');}"><button onclick="dashSaveText(' + idx + ')" class="sub-goto-btn" style="padding:8px 16px;">保存</button></div>';
             }
-            // 历史回顾 & 清除按钮
-            body += _dashRenderHistory(label, 7);
-            body += '<div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--theme-tint-m);">';
-            body += '<button onclick="dashClearCustom(' + idx + ')" style="width:100%;padding:10px;border:1px solid #ff6b6b;background:rgba(255,107,107,0.08);color:#ff6b6b;border-radius:10px;font-size:0.8rem;cursor:pointer;">🗑️ 清除今日「' + label + '」</button>';
             body += '</div>';
-            body += '</div>';
+            body += '<div style="margin-top:16px;border-top:1px dashed var(--theme-tint-m);padding-top:12px;">';
+            body += '<div style="font-size:0.8rem;color:#888;margin-bottom:8px;">📅 最近7天记录</div>';
+            body += '<div id="_dash_history_' + label + '" style="background:rgba(255,255,255,0.5);border-radius:8px;padding:4px 0;"></div>';
+            body += '<div style="display:flex;gap:8px;margin-top:10px;">';
+            body += '<button onclick="_dashRenderHistory(\'' + label + '\', 7)" style="flex:1;padding:8px;background:rgba(255,255,255,0.6);border:1px solid var(--theme-tint-m);border-radius:8px;font-size:0.8rem;cursor:pointer;">刷新历史</button>';
+            body += '<button onclick="dashClearCustom(' + idx + ')" style="flex:1;padding:8px;background:rgba(255,107,129,0.15);border:1px solid #ff6b81;border-radius:8px;font-size:0.8rem;color:#ff6b81;cursor:pointer;">清除今日</button>';
+            body += '</div></div>';
 } else {
             title = '未知';
             body = '<div style="text-align:center;color:#bbb;padding:20px;">数据不存在</div>';
@@ -6824,7 +6824,6 @@ window.deletePeriodRecord = function(startDate){
         renderPeriodTracker();
     }
 };
-
 
 window.INTELLIGENT_PRESETS = {
     '紧急避孕药': {
@@ -6892,13 +6891,15 @@ window.INTELLIGENT_PRESETS = {
         placeholder: '时长（可选，如45min）'
     },
     '痛经程度': {
-        type: 'seg',
-        options: ['无', '轻', '中', '重', '难以忍受'],
-        placeholder: '备注（可选）'
-    },
-    '时差': {
-        type: 'toggle',
-        note: '今天跨时区了？标记用于修正预测'
+        type: 'multi',
+        title: '经期追踪',
+        emoji: '🩸',
+        fields: [
+            {key: 'pain', label: '痛经程度', type: 'seg', options: ['无痛', '轻', '中', '重', '剧痛'], labels: ['无痛', '轻', '中', '重', '剧痛']},
+            {key: 'flow', label: '流血量', type: 'seg', options: ['🩸', '🩸🩸', '🩸🩸🩸', '🩸🩸🩸🩸'], labels: ['少量', '正常', '较多', '大量']},
+            {key: 'color', label: '血色', type: 'seg', options: ['鲜红', '暗红有血块', '淡红', '棕褐色'], labels: ['鲜红', '暗红有血块', '淡红', '棕褐色']}
+        ],
+        factor: 0.08
     },
     '疫苗/手术': {
         type: 'text',
@@ -6929,6 +6930,8 @@ window.openAddPanel = function(){
         {emoji: '🥗', label: '饮食'},
         {emoji: '🏃', label: '运动'},
         {emoji: '🩸', label: '痛经程度'},
+        
+        
         {emoji: '✈️', label: '时差'},
         {emoji: '💉', label: '疫苗/手术'},
         {emoji: '💊', label: '其他用药'},
@@ -6988,7 +6991,6 @@ window.deleteDashboardItem = function(idx){
 };
 
 
-
 window._dashGetLogObj = function(idx){
     var customItems = DATA.dashboardItems || [];
     var item = customItems[idx];
@@ -7000,28 +7002,64 @@ window._dashGetLogObj = function(idx){
     if(!DATA.dashboardLogs[todayStr]) DATA.dashboardLogs[todayStr] = {};
     return { item: item, label: label, todayStr: todayStr, log: DATA.dashboardLogs[todayStr] };
 };
-window._dashAfterSave = function(){
+
+window._dashGetDisplayValue = function(label, raw){
+    var preset = INTELLIGENT_PRESETS[label] || {};
+    if(raw === undefined || raw === null || raw === '') return '';
+    if(typeof raw === 'string') return raw;
+    if(typeof raw !== 'object') return String(raw);
+    if(preset.type === 'seg') return raw.seg || '';
+    if(preset.type === 'emoji') return raw.emoji || '';
+    if(preset.type === 'number') return (raw.value || '') + (preset.unit || '');
+    if(preset.type === 'tags') return (raw.tags || []).join(' ');
+    if(preset.type === 'multi'){
+        var ordered = [];
+        for(var fi = 0; fi < (preset.fields || []).length; fi++){
+            var fk = 'f_' + fi;
+            if(raw[fk]) ordered.push(raw[fk]);
+        }
+        if(ordered.length) return ordered.join(' ');
+        var parts = [];
+        for(var k in raw){ if(k !== 'date' && raw[k]) parts.push(raw[k]); }
+        return parts.join(' ');
+    }
+    return raw.seg || raw.emoji || raw.value || raw.text || '';
+};
+window._dashAfterSave = function(label){
     saveData(); DATA._settingsDirty = true;
     if(cloudSpace && !cloudSyncLock){ try { cloudSyncNow(); } catch(e){} }
     var lastPeriod = getLastPeriod(); var settings = getEffectiveSettings();
     var nextPeriod = lastPeriod ? getNextPeriod(lastPeriod, settings) : null;
     renderDashboard(lastPeriod, settings, nextPeriod, {day:0,phase:'none'});
+    if(label && typeof _dashRenderHistory === 'function'){ _dashRenderHistory(label, 7); }
 };
 window.dashSetToggle = function(idx){
     var g = window._dashGetLogObj(idx); if(!g) return;
     var cur = g.log[g.label];
-    var on = !(cur === true || (typeof cur === 'object' && cur.on));
+    var wasOn = (cur === true || (typeof cur === 'object' && cur.on));
+    var on = !wasOn;
     if(on){ g.log[g.label] = { on: true, date: g.todayStr }; }
     else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
+    window._dashAfterSave(g.label);
+    var panelBody = document.getElementById('sub-panel-body');
+    if(panelBody){
+        var toggleBtn = panelBody.querySelector('button[data-toggle]');
+        if(toggleBtn){
+            toggleBtn.style.borderColor = on ? '#ff6b81' : 'var(--theme-tint-m)';
+            toggleBtn.style.background = on ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)';
+            toggleBtn.style.color = on ? '#ff6b81' : 'inherit';
+            toggleBtn.style.fontWeight = on ? 'bold' : 'normal';
+        }
+    }
+    _dashShowToast(on ? '✅ 已开启' : '❌ 已关闭');
 };
 window.dashSetSeg = function(idx, optIdx){
     var g = window._dashGetLogObj(idx); if(!g) return;
     var preset = INTELLIGENT_PRESETS[g.label] || {};
     var opt = (preset.options || [])[optIdx]; if(!opt) return;
     var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
-    var isSelected = existing.seg === opt;
-    if(isSelected){
+    var isToggle = existing.seg === opt;
+    if(isToggle){
         delete existing.seg;
         if(Object.keys(existing).filter(function(k){return k!=='date'}).length === 0){
             delete g.log[g.label];
@@ -7034,13 +7072,21 @@ window.dashSetSeg = function(idx, optIdx){
         existing.seg = opt; existing.date = g.todayStr;
         g.log[g.label] = existing;
     }
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
-};
-    var opt = (preset.options || [])[optIdx]; if(!opt) return;
-    var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
-    existing.seg = opt; existing.date = g.todayStr;
-    g.log[g.label] = existing;
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
+    window._dashAfterSave(g.label);
+    var panelBody = document.getElementById('sub-panel-body');
+    if(panelBody){
+        var btns = panelBody.querySelectorAll('button[data-opt]');
+        var hasSeg = typeof g.log[g.label] === 'object' && g.log[g.label].seg;
+        btns.forEach(function(btn){
+            var oi2 = parseInt(btn.dataset.opt);
+            var isSel = hasSeg && (preset.options || [])[oi2] === g.log[g.label].seg;
+            btn.style.borderColor = isSel ? '#ff6b81' : 'var(--theme-tint-m)';
+            btn.style.background = isSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)';
+            btn.style.color = isSel ? '#ff6b81' : 'inherit';
+            btn.style.fontWeight = isSel ? 'bold' : 'normal';
+        });
+    }
+    _dashShowToast(isToggle ? '❌ 已取消' : '✅ 记录成功');
 };
 window.dashSaveNote = function(idx){
     var input = document.getElementById('dash-note-input');
@@ -7049,17 +7095,17 @@ window.dashSaveNote = function(idx){
     var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
     existing.note = noteVal; existing.date = g.todayStr;
     g.log[g.label] = existing;
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
+    _dashAfterSave(g.label); _dashShowToast('✅ 已保存');
 };
 window.dashSetEmoji = function(idx, optIdx){
     var g = window._dashGetLogObj(idx); if(!g) return;
     var preset = INTELLIGENT_PRESETS[g.label] || {};
     var opt = (preset.options || [])[optIdx]; if(!opt) return;
     var cur = g.log[g.label];
-    var curEmoji = '';
-    if(typeof cur === 'object') curEmoji = cur.emoji || ''; else curEmoji = cur || '';
+    var curEmoji = typeof cur === 'object' ? (cur.emoji || '') : (cur || '');
     var existing = typeof cur === 'object' ? cur : {};
-    if(curEmoji === opt){
+    var isToggle = curEmoji === opt;
+    if(isToggle){
         delete existing.emoji;
         if(Object.keys(existing).filter(function(k){return k!=='date'}).length === 0){
             delete g.log[g.label];
@@ -7072,13 +7118,20 @@ window.dashSetEmoji = function(idx, optIdx){
         existing.emoji = opt; existing.date = g.todayStr;
         g.log[g.label] = existing;
     }
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
-};
-    var opt = (preset.options || [])[optIdx]; if(!opt) return;
-    var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
-    existing.emoji = opt; existing.date = g.todayStr;
-    g.log[g.label] = existing;
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
+    window._dashAfterSave(g.label);
+    var panelBody = document.getElementById('sub-panel-body');
+    if(panelBody){
+        var btns = panelBody.querySelectorAll('button[data-opt]');
+        var hasEm = typeof g.log[g.label] === 'object' && g.log[g.label].emoji;
+        btns.forEach(function(btn){
+            var oi2 = parseInt(btn.dataset.opt);
+            var isSel = hasEm && (preset.options || [])[oi2] === g.log[g.label].emoji;
+            btn.style.borderColor = isSel ? '#ff6b81' : 'var(--theme-tint-m)';
+            btn.style.background = isSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)';
+            btn.style.transform = isSel ? 'scale(1.1)' : 'scale(1)';
+        });
+    }
+    _dashShowToast(isToggle ? '❌ 已取消' : '✅ 记录成功');
 };
 window.dashToggleTag = function(idx, optIdx){
     var g = window._dashGetLogObj(idx); if(!g) return;
@@ -7086,55 +7139,94 @@ window.dashToggleTag = function(idx, optIdx){
     var opt = (preset.options || [])[optIdx]; if(!opt) return;
     var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : { tags: [] };
     if(!existing.tags) existing.tags = [];
-    var pos = existing.tags.indexOf(opt);
-    if(pos >= 0) existing.tags.splice(pos, 1); else existing.tags.push(opt);
+    var wasSelected = existing.tags.indexOf(opt) >= 0;
+    if(wasSelected){ existing.tags.splice(existing.tags.indexOf(opt), 1); }
+    else { existing.tags.push(opt); }
     existing.date = g.todayStr;
     g.log[g.label] = existing;
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
+    window._dashAfterSave(g.label);
+    var panelBody = document.getElementById('sub-panel-body');
+    if(panelBody){
+        var tagBtns = panelBody.querySelectorAll('button[data-tag]');
+        tagBtns.forEach(function(btn){
+            var ti2 = parseInt(btn.dataset.tag);
+            var opt2 = (preset.options || [])[ti2];
+            var isSel = existing.tags.indexOf(opt2) >= 0;
+            btn.style.borderColor = isSel ? '#ff6b81' : 'var(--theme-tint-m)';
+            btn.style.background = isSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)';
+            btn.style.color = isSel ? '#ff6b81' : 'inherit';
+            btn.style.fontWeight = isSel ? 'bold' : 'normal';
+        });
+    }
+    _dashShowToast(wasSelected ? '❌ 已移除' : '✅ 已添加');
 };
 window.dashSaveNumber = function(idx){
     var input = document.getElementById('dash-number-input');
     var g = window._dashGetLogObj(idx); if(!g || !input) return;
     var val = input.value.trim();
-    if(val){
-        g.log[g.label] = { value: val, date: g.todayStr };
-    } else {
-        delete g.log[g.label];
-        if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
-    }
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
-};
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
+    if(val){ g.log[g.label] = { value: val, date: g.todayStr }; }
+    else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
+    window._dashAfterSave(g.label);
+    _dashShowToast(val ? '✅ 已保存' : '❌ 已清除');
 };
 window.dashSetMulti = function(idx, fieldIdx, optIdx){
+
     var g = window._dashGetLogObj(idx); if(!g) return;
+
     var preset = INTELLIGENT_PRESETS[g.label] || {};
+
     var field = (preset.fields || [])[fieldIdx]; if(!field) return;
+
     var opt = field.options ? field.options[optIdx] : null; if(!opt) return;
+
     var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
+
     var fkey = 'f_' + fieldIdx;
-    var isSelected = existing[fkey] === opt;
-    if(isSelected){
+    var isToggleMulti = existing[fkey] === opt;
+
+    if(isToggleMulti){
+
         delete existing[fkey];
+
         if(Object.keys(existing).filter(function(k){return k!=='date'}).length === 0){
+
             delete g.log[g.label];
+
             if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
+
         } else {
+
             existing.date = g.todayStr;
+
             g.log[g.label] = existing;
+
         }
+
     } else {
+
         existing[fkey] = opt; existing.date = g.todayStr;
+
         g.log[g.label] = existing;
+
     }
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
-};
-    var field = (preset.fields || [])[fieldIdx]; if(!field) return;
-    var opt = field.options ? field.options[optIdx] : null; if(!opt) return;
-    var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
-    existing['f_' + fieldIdx] = opt; existing.date = g.todayStr;
-    g.log[g.label] = existing;
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
+
+        window._dashAfterSave(g.label);
+    var panelBody = document.getElementById('sub-panel-body');
+    if(panelBody){
+        var btns = panelBody.querySelectorAll('button[data-field][data-opt]');
+        var multiData2 = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
+        btns.forEach(function(btn){
+            var fi2 = parseInt(btn.dataset.field);
+            var oi2 = parseInt(btn.dataset.opt);
+            var opt2 = (preset.fields || [])[fi2] && (preset.fields[fi2].options || [])[oi2];
+            var isSel = multiData2['f_' + fi2] === opt2;
+            btn.style.borderColor = isSel ? '#ff6b81' : 'var(--theme-tint-m)';
+            btn.style.background = isSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)';
+            btn.style.color = isSel ? '#ff6b81' : 'var(--theme-text)';
+            btn.style.fontWeight = isSel ? 'bold' : 'normal';
+        });
+    }
+    _dashShowToast(isToggleMulti ? '❌ 已取消' : '✅ 记录成功');
 };
 window.dashSaveTextarea = function(idx){
     var input = document.getElementById('dash-textarea-input');
@@ -7142,7 +7234,8 @@ window.dashSaveTextarea = function(idx){
     var val = input.value.trim();
     if(val){ g.log[g.label] = { text: val, date: g.todayStr }; }
     else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
+    window._dashAfterSave(g.label);
+    _dashShowToast(val ? '✅ 已保存' : '❌ 已清除');
 };
 window.dashSaveText = function(idx){
     var input = document.getElementById('dash-text-input');
@@ -7150,98 +7243,103 @@ window.dashSaveText = function(idx){
     var val = input.value.trim();
     if(val){ g.log[g.label] = val; }
     else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
+    window._dashAfterSave(g.label);
+    _dashShowToast(val ? '✅ 已保存' : '❌ 已清除');
+};
+
+window._dashShowToast = function(msg){
+
+    var existing = document.getElementById('_dash_toast');
+
+    if(existing) existing.remove();
+
+    var toast = document.createElement('div');
+
+    toast.id = '_dash_toast';
+
+    toast.textContent = msg;
+
+    toast.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,0.75);color:#fff;padding:10px 20px;border-radius:8px;z-index:10000;font-size:14px;pointer-events:none;transition:opacity 0.3s;opacity:1;';
+
+    document.body.appendChild(toast);
+
+    setTimeout(function(){ toast.style.opacity = '0'; }, 1200);
+
+    setTimeout(function(){ if(toast.parentNode) toast.remove(); }, 1600);
+
 };
 
 
-window._dashShowToast = function(msg, undoFn){
-    var el = document.createElement('div');
-    el.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 20px;border-radius:24px;font-size:0.85rem;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.2);display:flex;align-items:center;gap:12px;';
-    el.innerHTML = '<span>' + msg + '</span>';
-    if(undoFn){
-        var btn = document.createElement('button');
-        btn.textContent = '恢复';
-        btn.style.cssText = 'color:#ff6b81;background:none;border:none;font-weight:bold;cursor:pointer;font-size:0.85rem;';
-        btn.onclick = function(){ undoFn(); document.body.removeChild(el); };
-        el.appendChild(btn);
-    }
-    document.body.appendChild(el);
-    setTimeout(function(){ if(el.parentNode) document.body.removeChild(el); }, undoFn ? 5000 : 2500);
-};
 
 window.dashClearCustom = function(idx){
+
+    if(!confirm('确定清除今天这项的记录吗？')) return;
+
     var g = window._dashGetLogObj(idx); if(!g) return;
-    var label = g.label;
-    var savedLog = JSON.parse(JSON.stringify(g.log[label]));
-    if(!savedLog || (typeof savedLog === 'object' && Object.keys(savedLog).length === 0)){
-        _dashShowToast('今天还没有记录');
-        return;
-    }
-    if(!confirm('确定清除今日「' + label + '」的记录吗？')) return;
-    delete g.log[label];
+
+    delete g.log[g.label];
+
     if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
-    window._dashAfterSave();
-    openSubPanel('custom_' + idx);
-    window._dashShowToast('✅ 已清除今日「' + label + '」', function(){
-        if(!DATA.dashboardLogs[g.todayStr]) DATA.dashboardLogs[g.todayStr] = {};
-        DATA.dashboardLogs[g.todayStr][label] = savedLog;
-        window._dashAfterSave();
-        openSubPanel('custom_' + idx);
-    });
+
+    window._dashAfterSave(g.label);
+
+    window._dashShowToast('🗑️ 今日记录已清除');
+
+
+
 };
+
+
 
 window._dashRenderHistory = function(label, days){
-    days = days || 7;
-    var logs = DATA.dashboardLogs || {};
+    var container = document.getElementById('_dash_history_' + label);
+    if(!container) return;
+    if(!DATA.dashboardLogs){ container.innerHTML = ''; return; }
     var preset = INTELLIGENT_PRESETS[label] || {};
-    var today = new Date();
-    var colors = { seg: '#ff6b81', emoji: '#ff6b81', multi: '#ff6b81', tags: '#ff6b81' };
-    var html = '<div style="margin-top:16px;padding-top:12px;border-top:1px dashed var(--theme-tint-m);">';
-    html += '<div style="font-size:0.7rem;color:#999;margin-bottom:6px;">过去' + days + '天记录</div>';
-    html += '<div style="display:flex;gap:4px;align-items:flex-end;flex-wrap:wrap;">';
-    var found = false;
-    for(var d = days - 1; d >= 0; d--){
-        var dt = new Date(today); dt.setDate(dt.getDate() - d);
-        var ds = dt.getFullYear() + '-' + pad(dt.getMonth()+1) + '-' + pad(dt.getDate());
-        var val = logs[ds] && logs[ds][label];
-        var isToday = d === 0;
+    var rows = [];
+    for(var d = 0; d < days; d++){
+        var date = new Date();
+        date.setDate(date.getDate() - d);
+        var ds = date.getFullYear() + '-' + pad(date.getMonth()+1) + '-' + pad(date.getDate());
+        var log = (DATA.dashboardLogs[ds] || {})[label];
         var display = '';
-        if(val){
-            found = true;
-            if(typeof val === 'object'){
-                if(val.seg) display = val.seg;
-                else if(val.emoji) display = val.emoji;
-                else if(val.value !== undefined) display = val.value;
-                else if(val.text) display = (val.text.length > 6 ? val.text.substring(0,6) + '…' : val.text);
-                else if(val.tags && val.tags.length) display = val.tags.length + '项';
-                else if(val.on) display = '✅';
-                else {
-                    var mf = []; var multiKeys = Object.keys(val).filter(function(k){return k.startsWith('f_');});
-                    multiKeys.forEach(function(k){ if(val[k]) mf.push(val[k]); });
-                    if(mf.length) display = mf.join('/');
+        if(typeof log === 'string'){
+            display = log;
+        } else if(log && typeof log === 'object'){
+            var parts = [];
+            if(preset.type === 'multi' && preset.fields){
+                for(var fi = 0; fi < preset.fields.length; fi++){
+                    var fk = 'f_' + fi;
+                    if(log[fk]){
+                        var f = preset.fields[fi];
+                        var lbl = log[fk];
+                        if(f.labels && f.options){
+                            var oi = f.options.indexOf(log[fk]);
+                            if(oi >= 0 && f.labels[oi]) lbl = f.labels[oi];
+                        }
+                        parts.push((f.label || f.key) + ': ' + lbl);
+                    }
                 }
             } else {
-                display = String(val);
+                if(log.seg) parts.push(log.seg);
+                if(log.emoji) parts.push(log.emoji);
+                if(log.value !== undefined) parts.push(log.value + (preset.unit || ''));
+                if(log.tags) parts.push(log.tags.join(','));
+                if(log.text) parts.push(log.text);
+                for(var k in log){
+                    if(k === 'date' || k === 'seg' || k === 'emoji' || k === 'value' || k === 'tags' || k === 'text' || k === 'note') continue;
+                    if(typeof log[k] !== 'object') parts.push(log[k]);
+                }
             }
-        }
-        var dayText = dt.getMonth()+1 + '/' + dt.getDate();
-        if(isToday) dayText = '今天';
-        if(display){
-            html += '<div style="text-align:center;min-width:36px;">';
-            html += '<div style="font-size:' + (display.length > 3 ? '0.55' : '0.7') + 'rem;color:' + (isToday ? '#ff6b81' : '#555') + ';background:rgba(255,107,129,0.1);padding:3px 4px;border-radius:4px;' + (isToday ? 'border:1px solid #ff6b81;' : '') + '">' + display + '</div>';
-            html += '<div style="font-size:0.55rem;color:#bbb;margin-top:2px;">' + dayText + '</div>';
-            html += '</div>';
+            display = parts.join(' | ') || '(无记录)';
         } else {
-            html += '<div style="text-align:center;min-width:36px;">';
-            html += '<div style="font-size:0.6rem;color:#ccc;padding:3px;">—</div>';
-            html += '<div style="font-size:0.55rem;color:#bbb;margin-top:2px;">' + dayText + '</div>';
-            html += '</div>';
+            display = '(无记录)';
         }
+        var dateLabel = d === 0 ? '今天' : (d === 1 ? '昨天' : ds.substring(5));
+        rows.push('<div style="display:flex;justify-content:space-between;padding:4px 8px;font-size:12px;"><span style="color:#888;">' + dateLabel + '</span><span>' + display + '</span></div>');
     }
-    html += '</div></div>';
-    return found ? html : '';
+    container.innerHTML = rows.join('');
 };
-
 window.saveDashTrackLog = function(idx){
     var input = $('dash-track-input');
     if(!input) return;
