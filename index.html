@@ -6702,7 +6702,7 @@ window.openSubPanel = function(id){
             if(preset.type === 'toggle'){
                 var toggleOn = todayVal === true || (typeof todayVal === 'object' && todayVal.on);
                 body += '<div style="display:flex;align-items:center;gap:12px;margin-top:10px;">';
-                body += '<button onclick="dashSetToggle(' + idx + ')" style="flex:1;padding:14px;border:2px solid ' + (toggleOn ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (toggleOn ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:12px;font-size:0.95rem;color:' + (toggleOn ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + (toggleOn ? '✅ 已标记' : '点击标记') + '</button>';
+                body += '<button data-toggle="1" onclick="dashSetToggle(' + idx + ')" style="flex:1;padding:14px;border:2px solid ' + (toggleOn ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (toggleOn ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:12px;font-size:0.95rem;color:' + (toggleOn ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + (toggleOn ? '✅ 已标记' : '点击标记') + '</button>';
                 body += '</div>';
                 if(preset.note) body += '<div style="font-size:0.75rem;color:#999;margin-top:8px;">' + preset.note + '</div>';
                 if(toggleOn && preset.warning) body += '<div style="background:rgba(255,87,34,0.1);color:#d84315;padding:10px;border-radius:8px;font-size:0.8rem;margin-top:10px;">' + preset.warning + '</div>';
