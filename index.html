@@ -7127,11 +7127,26 @@ window.dashToggleTag = function(idx, optIdx){
     var opt = (preset.options || [])[optIdx]; if(!opt) return;
     var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : { tags: [] };
     if(!existing.tags) existing.tags = [];
-    var pos = existing.tags.indexOf(opt);
-    if(pos >= 0) existing.tags.splice(pos, 1); else existing.tags.push(opt);
+    var wasSelected = existing.tags.indexOf(opt) >= 0;
+    if(wasSelected){ existing.tags.splice(existing.tags.indexOf(opt), 1); }
+    else { existing.tags.push(opt); }
     existing.date = g.todayStr;
     g.log[g.label] = existing;
-
+    window._dashAfterSave(g.label);
+    var panelBody = document.getElementById('sub-panel-body');
+    if(panelBody){
+        var tagBtns = panelBody.querySelectorAll('button[data-tag]');
+        tagBtns.forEach(function(btn){
+            var ti2 = parseInt(btn.dataset.tag);
+            var opt2 = (preset.options || [])[ti2];
+            var isSel = existing.tags.indexOf(opt2) >= 0;
+            btn.style.borderColor = isSel ? '#ff6b81' : 'var(--theme-tint-m)';
+            btn.style.background = isSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)';
+            btn.style.color = isSel ? '#ff6b81' : 'inherit';
+            btn.style.fontWeight = isSel ? 'bold' : 'normal';
+        });
+    }
+    _dashShowToast(wasSelected ? '❌ 已移除' : '✅ 已添加');
 };
 window.dashSaveNumber = function(idx){
 
