@@ -6690,7 +6690,7 @@ window.openSubPanel = function(id){
                 var r = sorted[ri];
                 var dur = r.duration || (DATA.periodSettings ? DATA.periodSettings.periodDays : 5);
                 var endDate = new Date(new Date(r.start+'T00:00:00').getTime() + (dur - 1) * 86400000);
-                body += '<div class="sub-info-row"><span>' + r.start + ' ~ ' + fmtDate(endDate) + '</span><span class="val">' + dur + '天</span><span style="cursor:pointer;color:#888;margin-right:12px;font-size:0.9rem;" onclick="event.stopPropagation();editPeriodRecord(' + r.start + ')">✏️</span><span class="history-del" onclick="event.stopPropagation();deletePeriodRecord(\'' + r.start + '\')">✕</span></div>';
+                body += '<div class="sub-info-row"><span>' + r.start + ' ~ ' + fmtDate(endDate) + '</span><span class="val">' + dur + '天</span><span style="cursor:pointer;color:#888;margin-right:12px;font-size:0.9rem;" onclick="event.stopPropagation();editPeriodRecord(\'' + r.start + '\')">✏️</span><span class="history-del" onclick="event.stopPropagation();deletePeriodRecord(\'' + r.start + '\')">✕</span></div>';
             }
             if(sorted.length > showCount) body += '<div style="text-align:center;color:#999;font-size:0.75rem;padding-top:8px;">仅显示最近 ' + showCount + ' 条</div>';
             body += '</div>';
