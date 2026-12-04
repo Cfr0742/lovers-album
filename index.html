@@ -6768,6 +6768,11 @@ window.openSubPanel = function(id){
             } else {
                 body += '<div style="display:flex;gap:8px;margin-top:10px;"><input id="dash-text-input" value="' + escapeHtml(typeof todayVal === 'string' ? todayVal : '') + '" placeholder="输入内容" style="flex:1;padding:10px 14px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.9rem;background:rgba(255,255,255,0.6);outline:none;" onkeydown="if(event.key===\'Enter\'){dashSaveText(' + idx + ');}"><button onclick="dashSaveText(' + idx + ')" class="sub-goto-btn" style="padding:8px 16px;">保存</button></div>';
             }
+            // 历史回顾 & 清除按钮
+            body += _dashRenderHistory(label, 7);
+            body += '<div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--theme-tint-m);">';
+            body += '<button onclick="dashClearCustom(' + idx + ')" style="width:100%;padding:10px;border:1px solid #ff6b6b;background:rgba(255,107,107,0.08);color:#ff6b6b;border-radius:10px;font-size:0.8rem;cursor:pointer;">🗑️ 清除今日「' + label + '」</button>';
+            body += '</div>';
             body += '</div>';
 } else {
             title = '未知';
@@ -7015,6 +7020,24 @@ window.dashSetSeg = function(idx, optIdx){
     var preset = INTELLIGENT_PRESETS[g.label] || {};
     var opt = (preset.options || [])[optIdx]; if(!opt) return;
     var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
+    var isSelected = existing.seg === opt;
+    if(isSelected){
+        delete existing.seg;
+        if(Object.keys(existing).filter(function(k){return k!=='date'}).length === 0){
+            delete g.log[g.label];
+            if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
+        } else {
+            existing.date = g.todayStr;
+            g.log[g.label] = existing;
+        }
+    } else {
+        existing.seg = opt; existing.date = g.todayStr;
+        g.log[g.label] = existing;
+    }
+    window._dashAfterSave(); openSubPanel('custom_' + idx);
+};
+    var opt = (preset.options || [])[optIdx]; if(!opt) return;
+    var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
     existing.seg = opt; existing.date = g.todayStr;
     g.log[g.label] = existing;
     window._dashAfterSave(); openSubPanel('custom_' + idx);
@@ -7031,6 +7054,26 @@ window.dashSaveNote = function(idx){
 window.dashSetEmoji = function(idx, optIdx){
     var g = window._dashGetLogObj(idx); if(!g) return;
     var preset = INTELLIGENT_PRESETS[g.label] || {};
+    var opt = (preset.options || [])[optIdx]; if(!opt) return;
+    var cur = g.log[g.label];
+    var curEmoji = '';
+    if(typeof cur === 'object') curEmoji = cur.emoji || ''; else curEmoji = cur || '';
+    var existing = typeof cur === 'object' ? cur : {};
+    if(curEmoji === opt){
+        delete existing.emoji;
+        if(Object.keys(existing).filter(function(k){return k!=='date'}).length === 0){
+            delete g.log[g.label];
+            if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
+        } else {
+            existing.date = g.todayStr;
+            g.log[g.label] = existing;
+        }
+    } else {
+        existing.emoji = opt; existing.date = g.todayStr;
+        g.log[g.label] = existing;
+    }
+    window._dashAfterSave(); openSubPanel('custom_' + idx);
+};
     var opt = (preset.options || [])[optIdx]; if(!opt) return;
     var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
     existing.emoji = opt; existing.date = g.todayStr;
@@ -7053,13 +7096,39 @@ window.dashSaveNumber = function(idx){
     var input = document.getElementById('dash-number-input');
     var g = window._dashGetLogObj(idx); if(!g || !input) return;
     var val = input.value.trim();
-    if(!val){ alert('请输入数字'); return; }
-    g.log[g.label] = { value: val, date: g.todayStr };
+    if(val){
+        g.log[g.label] = { value: val, date: g.todayStr };
+    } else {
+        delete g.log[g.label];
+        if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
+    }
+    window._dashAfterSave(); openSubPanel('custom_' + idx);
+};
     window._dashAfterSave(); openSubPanel('custom_' + idx);
 };
 window.dashSetMulti = function(idx, fieldIdx, optIdx){
     var g = window._dashGetLogObj(idx); if(!g) return;
     var preset = INTELLIGENT_PRESETS[g.label] || {};
+    var field = (preset.fields || [])[fieldIdx]; if(!field) return;
+    var opt = field.options ? field.options[optIdx] : null; if(!opt) return;
+    var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
+    var fkey = 'f_' + fieldIdx;
+    var isSelected = existing[fkey] === opt;
+    if(isSelected){
+        delete existing[fkey];
+        if(Object.keys(existing).filter(function(k){return k!=='date'}).length === 0){
+            delete g.log[g.label];
+            if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
+        } else {
+            existing.date = g.todayStr;
+            g.log[g.label] = existing;
+        }
+    } else {
+        existing[fkey] = opt; existing.date = g.todayStr;
+        g.log[g.label] = existing;
+    }
+    window._dashAfterSave(); openSubPanel('custom_' + idx);
+};
     var field = (preset.fields || [])[fieldIdx]; if(!field) return;
     var opt = field.options ? field.options[optIdx] : null; if(!opt) return;
     var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
@@ -7083,6 +7152,96 @@ window.dashSaveText = function(idx){
     else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
     window._dashAfterSave(); openSubPanel('custom_' + idx);
 };
+
+
+window._dashShowToast = function(msg, undoFn){
+    var el = document.createElement('div');
+    el.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 20px;border-radius:24px;font-size:0.85rem;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.2);display:flex;align-items:center;gap:12px;';
+    el.innerHTML = '<span>' + msg + '</span>';
+    if(undoFn){
+        var btn = document.createElement('button');
+        btn.textContent = '恢复';
+        btn.style.cssText = 'color:#ff6b81;background:none;border:none;font-weight:bold;cursor:pointer;font-size:0.85rem;';
+        btn.onclick = function(){ undoFn(); document.body.removeChild(el); };
+        el.appendChild(btn);
+    }
+    document.body.appendChild(el);
+    setTimeout(function(){ if(el.parentNode) document.body.removeChild(el); }, undoFn ? 5000 : 2500);
+};
+
+window.dashClearCustom = function(idx){
+    var g = window._dashGetLogObj(idx); if(!g) return;
+    var label = g.label;
+    var savedLog = JSON.parse(JSON.stringify(g.log[label]));
+    if(!savedLog || (typeof savedLog === 'object' && Object.keys(savedLog).length === 0)){
+        _dashShowToast('今天还没有记录');
+        return;
+    }
+    if(!confirm('确定清除今日「' + label + '」的记录吗？')) return;
+    delete g.log[label];
+    if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
+    window._dashAfterSave();
+    openSubPanel('custom_' + idx);
+    window._dashShowToast('✅ 已清除今日「' + label + '」', function(){
+        if(!DATA.dashboardLogs[g.todayStr]) DATA.dashboardLogs[g.todayStr] = {};
+        DATA.dashboardLogs[g.todayStr][label] = savedLog;
+        window._dashAfterSave();
+        openSubPanel('custom_' + idx);
+    });
+};
+
+window._dashRenderHistory = function(label, days){
+    days = days || 7;
+    var logs = DATA.dashboardLogs || {};
+    var preset = INTELLIGENT_PRESETS[label] || {};
+    var today = new Date();
+    var colors = { seg: '#ff6b81', emoji: '#ff6b81', multi: '#ff6b81', tags: '#ff6b81' };
+    var html = '<div style="margin-top:16px;padding-top:12px;border-top:1px dashed var(--theme-tint-m);">';
+    html += '<div style="font-size:0.7rem;color:#999;margin-bottom:6px;">过去' + days + '天记录</div>';
+    html += '<div style="display:flex;gap:4px;align-items:flex-end;flex-wrap:wrap;">';
+    var found = false;
+    for(var d = days - 1; d >= 0; d--){
+        var dt = new Date(today); dt.setDate(dt.getDate() - d);
+        var ds = dt.getFullYear() + '-' + pad(dt.getMonth()+1) + '-' + pad(dt.getDate());
+        var val = logs[ds] && logs[ds][label];
+        var isToday = d === 0;
+        var display = '';
+        if(val){
+            found = true;
+            if(typeof val === 'object'){
+                if(val.seg) display = val.seg;
+                else if(val.emoji) display = val.emoji;
+                else if(val.value !== undefined) display = val.value;
+                else if(val.text) display = (val.text.length > 6 ? val.text.substring(0,6) + '…' : val.text);
+                else if(val.tags && val.tags.length) display = val.tags.length + '项';
+                else if(val.on) display = '✅';
+                else {
+                    var mf = []; var multiKeys = Object.keys(val).filter(function(k){return k.startsWith('f_');});
+                    multiKeys.forEach(function(k){ if(val[k]) mf.push(val[k]); });
+                    if(mf.length) display = mf.join('/');
+                }
+            } else {
+                display = String(val);
+            }
+        }
+        var dayText = dt.getMonth()+1 + '/' + dt.getDate();
+        if(isToday) dayText = '今天';
+        if(display){
+            html += '<div style="text-align:center;min-width:36px;">';
+            html += '<div style="font-size:' + (display.length > 3 ? '0.55' : '0.7') + 'rem;color:' + (isToday ? '#ff6b81' : '#555') + ';background:rgba(255,107,129,0.1);padding:3px 4px;border-radius:4px;' + (isToday ? 'border:1px solid #ff6b81;' : '') + '">' + display + '</div>';
+            html += '<div style="font-size:0.55rem;color:#bbb;margin-top:2px;">' + dayText + '</div>';
+            html += '</div>';
+        } else {
+            html += '<div style="text-align:center;min-width:36px;">';
+            html += '<div style="font-size:0.6rem;color:#ccc;padding:3px;">—</div>';
+            html += '<div style="font-size:0.55rem;color:#bbb;margin-top:2px;">' + dayText + '</div>';
+            html += '</div>';
+        }
+    }
+    html += '</div></div>';
+    return found ? html : '';
+};
+
 window.saveDashTrackLog = function(idx){
     var input = $('dash-track-input');
     if(!input) return;
