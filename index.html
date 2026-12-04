@@ -3839,7 +3839,6 @@ window.getPhaseInfo = function(phase, day, settings){
     return r;
 };
 
-
 window.calcPredictionAdjustment = function(settings){
     var adjustments = [];
     var logs = DATA.dashboardLogs || {};
@@ -6753,7 +6752,7 @@ window.openSubPanel = function(id){
                 var multiData = (typeof todayVal === 'object' && !todayVal.emoji && !todayVal.seg && !todayVal.tags) ? todayVal : {};
                 for(var fi = 0; fi < preset.fields.length; fi++){
                     var field = preset.fields[fi];
-                    body += '<div style="margin-top:10px;"><div style="font-size:0.8rem;color:#888;margin-bottom:4px;">' + field.key + '</div>';
+                    body += '<div style="margin-top:10px;"><div style="font-size:0.8rem;color:#888;margin-bottom:4px;">' + (field.label || field.key) + '</div>';
                     body += '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
                     for(var foi = 0; foi < field.options.length; foi++){
                         var fieldSel = multiData['f_' + fi] === field.options[foi];
@@ -6828,7 +6827,6 @@ window.deletePeriodRecord = function(startDate){
     }
 };
 
-
 window.INTELLIGENT_PRESETS = {
     '紧急避孕药': {
         type: 'toggle',
@@ -6895,31 +6893,15 @@ window.INTELLIGENT_PRESETS = {
         placeholder: '时长（可选，如45min）'
     },
     '痛经程度': {
-        type: 'seg',
-        options: ['无', '轻', '中', '重', '难以忍受'],
-        placeholder: '备注（可选）'
-    },
-    '流血量': {
-        type: 'seg',
-        title: '流血量追踪',
+        type: 'multi',
+        title: '经期追踪',
         emoji: '🩸',
-        options: ['🩸', '🩸🩸', '🩸🩸🩸', '🩸🩸🩸🩸'],
-        labels: ['少量', '正常', '较多', '大量'],
-        hint: '根据护垫用量大致判断',
-        factor: 0.03
-    },
-    '血色': {
-        type: 'seg',
-        title: '血色记录',
-        emoji: '🎨',
-        options: ['鲜红', '暗红有血块', '淡红', '棕褐色'],
-        labels: ['鲜红', '暗红有血块', '淡红', '棕褐色'],
-        hint: '鲜红正常，暗红可能有淤积',
-        factor: 0.02
-    },
-    '时差': {
-        type: 'toggle',
-        note: '今天跨时区了？标记用于修正预测'
+        fields: [
+            {key: 'pain', label: '痛经程度', type: 'seg', options: ['无痛', '轻', '中', '重', '剧痛'], labels: ['无痛', '轻', '中', '重', '剧痛']},
+            {key: 'flow', label: '流血量', type: 'seg', options: ['🩸', '🩸🩸', '🩸🩸🩸', '🩸🩸🩸🩸'], labels: ['少量', '正常', '较多', '大量']},
+            {key: 'color', label: '血色', type: 'seg', options: ['鲜红', '暗红有血块', '淡红', '棕褐色'], labels: ['鲜红', '暗红有血块', '淡红', '棕褐色']}
+        ],
+        factor: 0.08
     },
     '疫苗/手术': {
         type: 'text',
@@ -6950,8 +6932,8 @@ window.openAddPanel = function(){
         {emoji: '🥗', label: '饮食'},
         {emoji: '🏃', label: '运动'},
         {emoji: '🩸', label: '痛经程度'},
-        {emoji: '🩸', label: '流血量'},
-        {emoji: '🎨', label: '血色'},
+        
+        
         {emoji: '✈️', label: '时差'},
         {emoji: '💉', label: '疫苗/手术'},
         {emoji: '💊', label: '其他用药'},
@@ -7009,7 +6991,6 @@ window.deleteDashboardItem = function(idx){
     var nextPeriod = lastPeriod ? getNextPeriod(lastPeriod, settings) : null;
     renderDashboard(lastPeriod, settings, nextPeriod, {day:0,phase:'none'});
 };
-
 
 
 window._dashGetLogObj = function(idx){
