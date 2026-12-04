@@ -6710,7 +6710,7 @@ window.openSubPanel = function(id){
                 body += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">';
                 for(var si = 0; si < preset.options.length; si++){
                     var segSel = (todayVal === preset.options[si]) || (typeof todayVal === 'object' && todayVal.seg === preset.options[si]);
-                    body += '<button onclick="dashSetSeg(' + idx + ',' + si + ')" style="padding:10px 16px;border:2px solid ' + (segSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (segSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:20px;font-size:0.85rem;color:' + (segSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + preset.options[si] + '</button>';
+                    body += '<button data-opt="' + si + '" onclick="dashSetSeg(' + idx + ',' + si + ')" style="padding:10px 16px;border:2px solid ' + (segSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (segSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:20px;font-size:0.85rem;color:' + (segSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + preset.options[si] + '</button>';
                 }
                 body += '</div>';
                 var segNote = (typeof todayVal === 'object' && todayVal.note) ? escapeHtml(todayVal.note) : '';
@@ -6722,7 +6722,7 @@ window.openSubPanel = function(id){
                 body += '<div style="display:flex;gap:10px;margin-top:10px;justify-content:center;">';
                 for(var ei = 0; ei < preset.options.length; ei++){
                     var emoSel = curEmoji === preset.options[ei];
-                    body += '<button onclick="dashSetEmoji(' + idx + ',' + ei + ')" style="width:50px;height:50px;border:2px solid ' + (emoSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (emoSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:50%;font-size:1.5rem;cursor:pointer;">' + preset.options[ei] + '</button>';
+                    body += '<button data-opt="' + ei + '" onclick="dashSetEmoji(' + idx + ',' + ei + ')" style="width:50px;height:50px;border:2px solid ' + (emoSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (emoSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:50%;font-size:1.5rem;cursor:pointer;">' + preset.options[ei] + '</button>';
                 }
                 body += '</div>';
                 var emoNote = (typeof todayVal === 'object' && todayVal.note) ? escapeHtml(todayVal.note) : '';
@@ -7041,43 +7041,39 @@ window.dashSetToggle = function(idx){
     window._dashAfterSave(); _dashShowToast('✅ 已保存'); openSubPanel('custom_' + idx);
 };
 window.dashSetSeg = function(idx, optIdx){
-
     var g = window._dashGetLogObj(idx); if(!g) return;
-
     var preset = INTELLIGENT_PRESETS[g.label] || {};
-
     var opt = (preset.options || [])[optIdx]; if(!opt) return;
-
     var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
-
-    if(existing.seg === opt){
-
+    var isToggle = existing.seg === opt;
+    if(isToggle){
         delete existing.seg;
-
         if(Object.keys(existing).filter(function(k){return k!=='date'}).length === 0){
-
             delete g.log[g.label];
-
             if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
-
         } else {
-
             existing.date = g.todayStr;
-
             g.log[g.label] = existing;
-
         }
-
     } else {
-
         existing.seg = opt; existing.date = g.todayStr;
-
         g.log[g.label] = existing;
-
     }
-
-    window._dashAfterSave(); _dashShowToast('✅ 已保存'); openSubPanel('custom_' + idx);
-
+    window._dashAfterSave();
+    var panelBody = document.getElementById('custom_sub_panel_body');
+    if(panelBody){
+        var btns = panelBody.querySelectorAll('button[data-opt]');
+        var hasSeg = typeof g.log[g.label] === 'object' && g.log[g.label].seg;
+        btns.forEach(function(btn){
+            var oi2 = parseInt(btn.dataset.opt);
+            var isSel = hasSeg && (preset.options || [])[oi2] === g.log[g.label].seg;
+            btn.style.borderColor = isSel ? '#ff6b81' : 'var(--theme-tint-m)';
+            btn.style.background = isSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)';
+            btn.style.color = isSel ? '#ff6b81' : 'inherit';
+            btn.style.fontWeight = isSel ? 'bold' : 'normal';
+        });
+    }
+    _dashShowToast(isToggle ? '❌ 已取消' : '✅ 记录成功');
 };
 window.dashSaveNote = function(idx){
     var input = document.getElementById('dash-note-input');
@@ -7089,47 +7085,40 @@ window.dashSaveNote = function(idx){
     _dashAfterSave(); _dashShowToast('✅ 已保存');
 };
 window.dashSetEmoji = function(idx, optIdx){
-
     var g = window._dashGetLogObj(idx); if(!g) return;
-
     var preset = INTELLIGENT_PRESETS[g.label] || {};
-
     var opt = (preset.options || [])[optIdx]; if(!opt) return;
-
     var cur = g.log[g.label];
-
     var curEmoji = typeof cur === 'object' ? (cur.emoji || '') : (cur || '');
-
     var existing = typeof cur === 'object' ? cur : {};
-
-    if(curEmoji === opt){
-
+    var isToggle = curEmoji === opt;
+    if(isToggle){
         delete existing.emoji;
-
         if(Object.keys(existing).filter(function(k){return k!=='date'}).length === 0){
-
             delete g.log[g.label];
-
             if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
-
         } else {
-
             existing.date = g.todayStr;
-
             g.log[g.label] = existing;
-
         }
-
     } else {
-
         existing.emoji = opt; existing.date = g.todayStr;
-
         g.log[g.label] = existing;
-
     }
-
-    window._dashAfterSave(); _dashShowToast('✅ 已保存'); openSubPanel('custom_' + idx);
-
+    window._dashAfterSave();
+    var panelBody = document.getElementById('custom_sub_panel_body');
+    if(panelBody){
+        var btns = panelBody.querySelectorAll('button[data-opt]');
+        var hasEm = typeof g.log[g.label] === 'object' && g.log[g.label].emoji;
+        btns.forEach(function(btn){
+            var oi2 = parseInt(btn.dataset.opt);
+            var isSel = hasEm && (preset.options || [])[oi2] === g.log[g.label].emoji;
+            btn.style.borderColor = isSel ? '#ff6b81' : 'var(--theme-tint-m)';
+            btn.style.background = isSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)';
+            btn.style.transform = isSel ? 'scale(1.1)' : 'scale(1)';
+        });
+    }
+    _dashShowToast(isToggle ? '❌ 已取消' : '✅ 记录成功');
 };
 window.dashToggleTag = function(idx, optIdx){
     var g = window._dashGetLogObj(idx); if(!g) return;
@@ -7206,8 +7195,9 @@ window.dashSetMulti = function(idx, fieldIdx, optIdx){
 
     }
 
-    window._dashAfterSave();
+        window._dashAfterSave();
     var panelBody = document.getElementById('custom_sub_panel_body');
+    var isToggleMulti = existing[fkey] === opt;
     if(panelBody){
         var btns = panelBody.querySelectorAll('button[data-field][data-opt]');
         var multiData2 = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
@@ -7222,8 +7212,7 @@ window.dashSetMulti = function(idx, fieldIdx, optIdx){
             btn.style.fontWeight = isSel ? 'bold' : 'normal';
         });
     }
-    _dashShowToast('✅ 已保存');
-
+    _dashShowToast(isToggleMulti ? '❌ 已取消' : '✅ 记录成功');
 };
 window.dashSaveTextarea = function(idx){
     var input = document.getElementById('dash-textarea-input');
