@@ -7169,8 +7169,9 @@ window.dashSetMulti = function(idx, fieldIdx, optIdx){
     var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
 
     var fkey = 'f_' + fieldIdx;
+    var isToggleMulti = existing[fkey] === opt;
 
-    if(existing[fkey] === opt){
+    if(isToggleMulti){
 
         delete existing[fkey];
 
@@ -7198,7 +7199,6 @@ window.dashSetMulti = function(idx, fieldIdx, optIdx){
 
         window._dashAfterSave(g.label);
     var panelBody = document.getElementById('sub-panel-body');
-    var isToggleMulti = existing[fkey] === opt;
     if(panelBody){
         var btns = panelBody.querySelectorAll('button[data-field][data-opt]');
         var multiData2 = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
