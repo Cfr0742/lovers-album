@@ -1686,7 +1686,7 @@ body.no-glass * {
 <div id="password-screen" class="screen">
     <div class="password-box">
         <h2><span class="emoji-editable" data-key="pwd_lock">🔒</span> 这是属于我们的小秘密</h2>
-        <input type="password" id="password-input" placeholder="请输入密码" onkeydown="if(event.key==='Enter')checkPassword()">
+        <input type="password" id="password-input" placeholder="请输入密码" onkeydown="if(event.key===\'Enter\')checkPassword()">
         <button onclick="checkPassword()">进入</button>
         <p class="hint">忘记密码？清除浏览器数据即可</p>
     </div>
@@ -1697,8 +1697,8 @@ body.no-glass * {
     <div class="password-box">
         <h2>💕 我们的纪念册</h2>
         <p class="hint" style="margin-bottom:14px;">请先登录，才能进入你的空间</p>
-        <input type="email" id="login-email" placeholder="邮箱" autocomplete="email" onkeydown="if(event.key==='Enter')doLoginSubmit()">
-        <input type="password" id="login-pass" placeholder="密码" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLoginSubmit()">
+        <input type="email" id="login-email" placeholder="邮箱" autocomplete="email" onkeydown="if(event.key===\'Enter\')doLoginSubmit()">
+        <input type="password" id="login-pass" placeholder="密码" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')doLoginSubmit()">
         <button onclick="doLoginSubmit()">登录</button>
         <p class="hint" style="margin-top:12px;"><a class="auth-link" href="javascript:void(0)" onclick="showScreen('register-screen')">没有账号？注册</a></p>
         <div id="login-status" class="hint" style="margin-top:8px;min-height:1.2em;"></div>
@@ -1710,8 +1710,8 @@ body.no-glass * {
     <div class="password-box">
         <h2>💕 注册账号</h2>
         <p class="hint" style="margin-bottom:14px;">注册后直接进入你的专属空间</p>
-        <input type="email" id="reg-email" placeholder="邮箱" autocomplete="email" onkeydown="if(event.key==='Enter')doRegisterSubmit()">
-        <input type="password" id="reg-pass" placeholder="密码（至少 6 位）" autocomplete="new-password" onkeydown="if(event.key==='Enter')doRegisterSubmit()">
+        <input type="email" id="reg-email" placeholder="邮箱" autocomplete="email" onkeydown="if(event.key===\'Enter\')doRegisterSubmit()">
+        <input type="password" id="reg-pass" placeholder="密码（至少 6 位）" autocomplete="new-password" onkeydown="if(event.key===\'Enter\')doRegisterSubmit()">
         <button onclick="doRegisterSubmit()">注册</button>
         <p class="hint" style="margin-top:12px;"><a class="auth-link" href="javascript:void(0)" onclick="showScreen('login-screen')">已有账号？登录</a></p>
         <div id="reg-status" class="hint" style="margin-top:8px;min-height:1.2em;"></div>
@@ -1726,7 +1726,7 @@ body.no-glass * {
         <div id="my-pair-id-box" style="font-size:1.05rem;font-weight:600;margin-bottom:10px;min-height:1.5em;color:var(--theme-text);"></div>
         <div id="pair-actions">
             <button onclick="cloudGeneratePairId()">生成 / 复制我的配对 ID</button>
-            <input type="text" id="pair-code" placeholder="输入对方的配对 ID 加入" onkeydown="if(event.key==='Enter')doPairSubmit()">
+            <input type="text" id="pair-code" placeholder="输入对方的配对 ID 加入" onkeydown="if(event.key===\'Enter\')doPairSubmit()">
             <button onclick="doPairSubmit()">加入配对</button>
         </div>
         <button id="unpair-btn" class="danger-btn" style="display:none;" onclick="doUnpair()">断开关联</button>
@@ -2157,7 +2157,7 @@ body.no-glass * {
         <div id="chat-container" class="chat-container" onclick="$('emoji-picker').style.display='none'"></div>
         <div class="chat-input-row">
             <button class="emoji-btn" onclick="toggleEmojiPicker()" title="表情">😊</button>
-            <textarea id="chat-msg-input" rows="1" placeholder="想对TA说点什么..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();addChatMsg();}" oninput="autoResizeChatInput()"></textarea>
+            <textarea id="chat-msg-input" rows="1" placeholder="想对TA说点什么..." onkeydown="if(event.key===\'Enter\'&&!event.shiftKey){event.preventDefault();addChatMsg();}" oninput="autoResizeChatInput()"></textarea>
             <button onclick="addChatMsg()">发送</button>
         </div>
         <div class="emoji-picker" id="emoji-picker" style="display:none"></div>
@@ -2186,7 +2186,7 @@ body.no-glass * {
         </div>
         <div id="ai-chat-container" class="chat-container"></div>
         <div class="chat-input-row">
-            <textarea id="ai-chat-input" rows="1" placeholder="和 AI 聊聊..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAiMessage();}" oninput="autoResizeAiInput()"></textarea>
+            <textarea id="ai-chat-input" rows="1" placeholder="和 AI 聊聊..." onkeydown="if(event.key===\'Enter\'&&!event.shiftKey){event.preventDefault();sendAiMessage();}" oninput="autoResizeAiInput()"></textarea>
             <button id="ai-send-btn" onclick="sendAiMessage()">发送</button>
         </div>
     </div>
@@ -4034,7 +4034,6 @@ window.getNextPeriod = function(lastPeriod, settings){
         predictionLevel: predictionLevel, predictionNote: predictionNote,
         effectiveCycle: effectiveCycle
     };
-};
 };
 
 window.fmtDate = function(d){ return d.getFullYear() + '/' + (d.getMonth()+1) + '/' + d.getDate(); };
@@ -6693,19 +6692,19 @@ window.openSubPanel = function(id){
         var customItems = DATA.dashboardItems || [];
         if(customItems[idx]){
             var item = customItems[idx];
-            title = item.emoji + ' ' + item.label;
+            var label = item.label;
+            title = item.emoji + ' ' + label;
             var today = new Date();
             var todayStr = today.getFullYear() + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
             var logs = DATA.dashboardLogs || {};
-            var todayVal = (logs[todayStr] && logs[todayStr][item.label]) ? logs[todayStr][item.label] : (item.val || '');
-            var preset = INTELLIGENT_PRESETS[item.label];
-            if(!preset){ preset = {type: 'text', placeholder: '输入内容'}; }
+            var todayVal = (logs[todayStr] && logs[todayStr][label]) ? logs[todayStr][label] : (item.val || '');
+            var preset = INTELLIGENT_PRESETS[label] || {type: 'text', placeholder: '输入内容'};
             body = '<div class="sub-info-card">';
             body += '<div class="sub-info-row"><span>今天 ' + todayStr + '</span></div>';
             if(preset.type === 'toggle'){
-                var toggleOn = todayVal && (todayVal === true || (typeof todayVal === 'object' && todayVal.on) || (typeof todayVal === 'string' && todayVal === 'on'));
+                var toggleOn = todayVal === true || (typeof todayVal === 'object' && todayVal.on);
                 body += '<div style="display:flex;align-items:center;gap:12px;margin-top:10px;">';
-                body += '<button onclick="dashSetToggle(' + idx + ','' + item.label + '',' + (toggleOn ? 'false' : 'true') + ')" style="flex:1;padding:14px;border:2px solid ' + (toggleOn ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (toggleOn ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:12px;font-size:0.95rem;color:' + (toggleOn ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + (toggleOn ? '✅ 已标记' : '点击标记') + '</button>';
+                body += '<button onclick="dashSetToggle(' + idx + ')" style="flex:1;padding:14px;border:2px solid ' + (toggleOn ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (toggleOn ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:12px;font-size:0.95rem;color:' + (toggleOn ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + (toggleOn ? '✅ 已标记' : '点击标记') + '</button>';
                 body += '</div>';
                 if(preset.note) body += '<div style="font-size:0.75rem;color:#999;margin-top:8px;">' + preset.note + '</div>';
                 if(toggleOn && preset.warning) body += '<div style="background:rgba(255,87,34,0.1);color:#d84315;padding:10px;border-radius:8px;font-size:0.8rem;margin-top:10px;">' + preset.warning + '</div>';
@@ -6713,39 +6712,41 @@ window.openSubPanel = function(id){
                 body += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">';
                 for(var si = 0; si < preset.options.length; si++){
                     var segSel = (todayVal === preset.options[si]) || (typeof todayVal === 'object' && todayVal.seg === preset.options[si]);
-                    body += '<button onclick="dashSetSeg(' + idx + ','' + item.label + '','' + preset.options[si] + '')" style="padding:10px 16px;border:2px solid ' + (segSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (segSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:20px;font-size:0.85rem;color:' + (segSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + preset.options[si] + '</button>';
+                    body += '<button onclick="dashSetSeg(' + idx + ',' + si + ')" style="padding:10px 16px;border:2px solid ' + (segSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (segSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:20px;font-size:0.85rem;color:' + (segSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + preset.options[si] + '</button>';
                 }
                 body += '</div>';
-                body += '<textarea id="dash-note-input" placeholder="' + (preset.placeholder || '备注（可选）') + '" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.85rem;background:rgba(255,255,255,0.6);outline:none;min-height:40px;resize:vertical;">' + ((typeof todayVal === 'object' && todayVal.note) ? escapeHtml(todayVal.note) : '') + '</textarea>';
-                body += '<div style="display:flex;justify-content:flex-end;margin-top:6px;"><button onclick="dashSaveNote(' + idx + ','' + item.label + '')" class="sub-goto-btn" style="padding:6px 14px;font-size:0.8rem;">保存</button></div>';
+                var segNote = (typeof todayVal === 'object' && todayVal.note) ? escapeHtml(todayVal.note) : '';
+                body += '<textarea id="dash-note-input" placeholder="' + (preset.placeholder || '备注') + '" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.85rem;background:rgba(255,255,255,0.6);outline:none;min-height:40px;resize:vertical;">' + segNote + '</textarea>';
+                body += '<div style="display:flex;justify-content:flex-end;margin-top:6px;"><button onclick="dashSaveNote(' + idx + ')" class="sub-goto-btn" style="padding:6px 14px;font-size:0.8rem;">保存备注</button></div>';
             } else if(preset.type === 'emoji'){
                 var curEmoji = '';
                 if(typeof todayVal === 'object') curEmoji = todayVal.emoji || ''; else curEmoji = todayVal;
                 body += '<div style="display:flex;gap:10px;margin-top:10px;justify-content:center;">';
                 for(var ei = 0; ei < preset.options.length; ei++){
                     var emoSel = curEmoji === preset.options[ei];
-                    body += '<button onclick="dashSetEmoji(' + idx + ','' + item.label + '','' + preset.options[ei] + '')" style="width:50px;height:50px;border:2px solid ' + (emoSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (emoSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:50%;font-size:1.5rem;cursor:pointer;">' + preset.options[ei] + '</button>';
+                    body += '<button onclick="dashSetEmoji(' + idx + ',' + ei + ')" style="width:50px;height:50px;border:2px solid ' + (emoSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (emoSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:50%;font-size:1.5rem;cursor:pointer;">' + preset.options[ei] + '</button>';
                 }
                 body += '</div>';
-                body += '<textarea id="dash-note-input" placeholder="' + (preset.placeholder || '备注（可选）') + '" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.85rem;background:rgba(255,255,255,0.6);outline:none;min-height:40px;resize:vertical;">' + ((typeof todayVal === 'object' && todayVal.note) ? escapeHtml(todayVal.note) : '') + '</textarea>';
-                body += '<div style="display:flex;justify-content:flex-end;margin-top:6px;"><button onclick="dashSaveNote(' + idx + ','' + item.label + '')" class="sub-goto-btn" style="padding:6px 14px;font-size:0.8rem;">保存</button></div>';
+                var emoNote = (typeof todayVal === 'object' && todayVal.note) ? escapeHtml(todayVal.note) : '';
+                body += '<textarea id="dash-note-input" placeholder="' + (preset.placeholder || '备注') + '" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.85rem;background:rgba(255,255,255,0.6);outline:none;min-height:40px;resize:vertical;">' + emoNote + '</textarea>';
+                body += '<div style="display:flex;justify-content:flex-end;margin-top:6px;"><button onclick="dashSaveNote(' + idx + ')" class="sub-goto-btn" style="padding:6px 14px;font-size:0.8rem;">保存备注</button></div>';
             } else if(preset.type === 'tags'){
-                var curTags = [];
-                if(typeof todayVal === 'object' && todayVal.tags) curTags = todayVal.tags;
+                var curTags = typeof todayVal === 'object' && todayVal.tags ? todayVal.tags : [];
                 body += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">';
                 for(var ti = 0; ti < preset.options.length; ti++){
                     var tagSel = curTags.indexOf(preset.options[ti]) >= 0;
-                    body += '<button onclick="dashToggleTag(' + idx + ','' + item.label + '','' + preset.options[ti] + '')" style="padding:8px 14px;border:2px solid ' + (tagSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (tagSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:16px;font-size:0.8rem;color:' + (tagSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + preset.options[ti] + '</button>';
+                    body += '<button onclick="dashToggleTag(' + idx + ',' + ti + ')" style="padding:8px 14px;border:2px solid ' + (tagSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (tagSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:16px;font-size:0.8rem;color:' + (tagSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + preset.options[ti] + '</button>';
                 }
                 body += '</div>';
-                body += '<textarea id="dash-note-input" placeholder="' + (preset.placeholder || '备注（可选）') + '" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.85rem;background:rgba(255,255,255,0.6);outline:none;min-height:40px;resize:vertical;">' + ((typeof todayVal === 'object' && todayVal.note) ? escapeHtml(todayVal.note) : '') + '</textarea>';
-                body += '<div style="display:flex;justify-content:flex-end;margin-top:6px;"><button onclick="dashSaveNote(' + idx + ','' + item.label + '')" class="sub-goto-btn" style="padding:6px 14px;font-size:0.8rem;">保存</button></div>';
+                var tagNote = (typeof todayVal === 'object' && todayVal.note) ? escapeHtml(todayVal.note) : '';
+                body += '<textarea id="dash-note-input" placeholder="' + (preset.placeholder || '备注') + '" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.85rem;background:rgba(255,255,255,0.6);outline:none;min-height:40px;resize:vertical;">' + tagNote + '</textarea>';
+                body += '<div style="display:flex;justify-content:flex-end;margin-top:6px;"><button onclick="dashSaveNote(' + idx + ')" class="sub-goto-btn" style="padding:6px 14px;font-size:0.8rem;">保存备注</button></div>';
             } else if(preset.type === 'number'){
-                var numVal = (typeof todayVal === 'object') ? (todayVal.value || '') : (todayVal || '');
+                var numVal = typeof todayVal === 'object' ? (todayVal.value || '') : (todayVal || '');
                 body += '<div style="display:flex;align-items:center;gap:8px;margin-top:10px;">';
                 body += '<input id="dash-number-input" type="number" step="0.1" value="' + escapeHtml(String(numVal)) + '" placeholder="' + preset.placeholder + '" style="flex:1;padding:10px 14px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:1rem;background:rgba(255,255,255,0.6);outline:none;">';
                 if(preset.unit) body += '<span style="color:#888;font-size:0.9rem;">' + preset.unit + '</span>';
-                body += '<button onclick="dashSaveNumber(' + idx + ','' + item.label + '')" class="sub-goto-btn" style="padding:8px 16px;">保存</button>';
+                body += '<button onclick="dashSaveNumber(' + idx + ')" class="sub-goto-btn" style="padding:8px 16px;">保存</button>';
                 body += '</div>';
             } else if(preset.type === 'multi'){
                 var multiData = (typeof todayVal === 'object' && !todayVal.emoji && !todayVal.seg && !todayVal.tags) ? todayVal : {};
@@ -6755,19 +6756,17 @@ window.openSubPanel = function(id){
                     body += '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
                     for(var foi = 0; foi < field.options.length; foi++){
                         var fieldSel = multiData['f_' + fi] === field.options[foi];
-                        body += '<button onclick="dashSetMulti(' + idx + ','' + item.label + '',' + fi + ','' + field.options[foi] + '')" style="padding:8px 14px;border:2px solid ' + (fieldSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (fieldSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:16px;font-size:0.8rem;color:' + (fieldSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + field.options[foi] + '</button>';
+                        body += '<button onclick="dashSetMulti(' + idx + ',' + fi + ',' + foi + ')" style="padding:8px 14px;border:2px solid ' + (fieldSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (fieldSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:16px;font-size:0.8rem;color:' + (fieldSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + field.options[foi] + '</button>';
                     }
                     body += '</div></div>';
                 }
-                body += '<textarea id="dash-note-input" placeholder="' + (preset.placeholder || '备注（可选）') + '" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.85rem;background:rgba(255,255,255,0.6);outline:none;min-height:40px;resize:vertical;">' + (multiData.note ? escapeHtml(multiData.note) : '') + '</textarea>';
-                body += '<div style="display:flex;justify-content:flex-end;margin-top:6px;"><button onclick="dashSaveMultiNote(' + idx + ','' + item.label + '')" class="sub-goto-btn" style="padding:6px 14px;font-size:0.8rem;">保存备注</button></div>';
+                body += '<textarea id="dash-note-input" placeholder="' + (preset.placeholder || '备注') + '" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.85rem;background:rgba(255,255,255,0.6);outline:none;min-height:40px;resize:vertical;">' + (multiData.note ? escapeHtml(multiData.note) : '') + '</textarea>';
+                body += '<div style="display:flex;justify-content:flex-end;margin-top:6px;"><button onclick="dashSaveNote(' + idx + ')" class="sub-goto-btn" style="padding:6px 14px;font-size:0.8rem;">保存备注</button></div>';
             } else if(preset.type === 'textarea'){
                 body += '<textarea id="dash-textarea-input" placeholder="' + preset.placeholder + '" style="width:100%;margin-top:10px;padding:12px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.9rem;background:rgba(255,255,255,0.6);outline:none;min-height:100px;resize:vertical;">' + escapeHtml(typeof todayVal === 'string' ? todayVal : ((typeof todayVal === 'object' && todayVal.text) || '')) + '</textarea>';
-                body += '<div style="display:flex;justify-content:flex-end;margin-top:6px;"><button onclick="dashSaveTextarea(' + idx + ','' + item.label + '')" class="sub-goto-btn" style="padding:8px 18px;">保存</button></div>';
-            } else if(preset.type === 'text'){
-                body += '<div style="display:flex;gap:8px;margin-top:10px;"><input id="dash-text-input" value="' + escapeHtml(typeof todayVal === 'string' ? todayVal : ((typeof todayVal === 'object' && todayVal.text) || '')) + '" placeholder="' + preset.placeholder + '" style="flex:1;padding:10px 14px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.9rem;background:rgba(255,255,255,0.6);outline:none;" onkeydown="if(event.key==='Enter'){dashSaveText(' + idx + ','' + item.label + '');}"><button onclick="dashSaveText(' + idx + ','' + item.label + '')" class="sub-goto-btn" style="padding:8px 16px;">保存</button></div>';
+                body += '<div style="display:flex;justify-content:flex-end;margin-top:6px;"><button onclick="dashSaveTextarea(' + idx + ')" class="sub-goto-btn" style="padding:8px 18px;">保存</button></div>';
             } else {
-                body += '<div style="display:flex;gap:8px;margin-top:10px;"><input id="dash-track-input" value="' + escapeHtml(typeof todayVal === 'string' ? todayVal : '') + '" placeholder="输入内容" style="flex:1;padding:10px 14px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.9rem;background:rgba(255,255,255,0.6);outline:none;" onkeydown="if(event.key==='Enter'){saveDashTrackLog(' + idx + ');}"><button onclick="saveDashTrackLog(' + idx + ')" class="sub-goto-btn" style="padding:8px 16px;">保存</button></div>';
+                body += '<div style="display:flex;gap:8px;margin-top:10px;"><input id="dash-text-input" value="' + escapeHtml(typeof todayVal === 'string' ? todayVal : '') + '" placeholder="输入内容" style="flex:1;padding:10px 14px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.9rem;background:rgba(255,255,255,0.6);outline:none;" onkeydown="if(event.key===\'Enter\'){dashSaveText(' + idx + ');}"><button onclick="dashSaveText(' + idx + ')" class="sub-goto-btn" style="padding:8px 16px;">保存</button></div>';
             }
             body += '</div>';
 } else {
@@ -6984,145 +6983,105 @@ window.deleteDashboardItem = function(idx){
 };
 
 
-window.dashSetToggle = function(idx, label, on){
+
+window._dashGetLogObj = function(idx){
+    var customItems = DATA.dashboardItems || [];
+    var item = customItems[idx];
+    if(!item) return null;
+    var label = item.label;
     var today = new Date();
     var todayStr = today.getFullYear() + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
     if(!DATA.dashboardLogs) DATA.dashboardLogs = {};
     if(!DATA.dashboardLogs[todayStr]) DATA.dashboardLogs[todayStr] = {};
-    if(on){ DATA.dashboardLogs[todayStr][label] = { on: true, date: todayStr }; }
-    else { delete DATA.dashboardLogs[todayStr][label]; if(!Object.keys(DATA.dashboardLogs[todayStr]).length) delete DATA.dashboardLogs[todayStr]; }
-    saveData(); DATA._settingsDirty = true; if(cloudSpace && !cloudSyncLock){ cloudSyncNow(); }
+    return { item: item, label: label, todayStr: todayStr, log: DATA.dashboardLogs[todayStr] };
+};
+window._dashAfterSave = function(){
+    saveData(); DATA._settingsDirty = true;
+    if(cloudSpace && !cloudSyncLock){ try { cloudSyncNow(); } catch(e){} }
     var lastPeriod = getLastPeriod(); var settings = getEffectiveSettings();
     var nextPeriod = lastPeriod ? getNextPeriod(lastPeriod, settings) : null;
     renderDashboard(lastPeriod, settings, nextPeriod, {day:0,phase:'none'});
-    openSubPanel('custom_' + idx);
 };
-window.dashSetSeg = function(idx, label, seg){
-    var today = new Date();
-    var todayStr = today.getFullYear() + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
-    if(!DATA.dashboardLogs) DATA.dashboardLogs = {};
-    if(!DATA.dashboardLogs[todayStr]) DATA.dashboardLogs[todayStr] = {};
-    var existing = DATA.dashboardLogs[todayStr][label] || {};
-    if(typeof existing === 'object'){ existing.seg = seg; existing.date = todayStr; }
-    else { existing = { seg: seg, note: '', date: todayStr }; }
-    DATA.dashboardLogs[todayStr][label] = existing;
-    saveData(); DATA._settingsDirty = true; if(cloudSpace && !cloudSyncLock){ cloudSyncNow(); }
-    var lastPeriod = getLastPeriod(); var settings = getEffectiveSettings();
-    var nextPeriod = lastPeriod ? getNextPeriod(lastPeriod, settings) : null;
-    renderDashboard(lastPeriod, settings, nextPeriod, {day:0,phase:'none'});
-    openSubPanel('custom_' + idx);
+window.dashSetToggle = function(idx){
+    var g = window._dashGetLogObj(idx); if(!g) return;
+    var cur = g.log[g.label];
+    var on = !(cur === true || (typeof cur === 'object' && cur.on));
+    if(on){ g.log[g.label] = { on: true, date: g.todayStr }; }
+    else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
+    window._dashAfterSave(); openSubPanel('custom_' + idx);
 };
-window.dashSaveNote = function(idx, label){
-    var input = $('dash-note-input');
-    if(!input) { openSubPanel('custom_' + idx); return; }
+window.dashSetSeg = function(idx, optIdx){
+    var g = window._dashGetLogObj(idx); if(!g) return;
+    var preset = INTELLIGENT_PRESETS[g.label] || {};
+    var opt = (preset.options || [])[optIdx]; if(!opt) return;
+    var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
+    existing.seg = opt; existing.date = g.todayStr;
+    g.log[g.label] = existing;
+    window._dashAfterSave(); openSubPanel('custom_' + idx);
+};
+window.dashSaveNote = function(idx){
+    var input = document.getElementById('dash-note-input');
+    var g = window._dashGetLogObj(idx); if(!g || !input) return;
     var noteVal = input.value.trim();
-    var today = new Date();
-    var todayStr = today.getFullYear() + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
-    if(!DATA.dashboardLogs) DATA.dashboardLogs = {};
-    if(!DATA.dashboardLogs[todayStr]) DATA.dashboardLogs[todayStr] = {};
-    var existing = DATA.dashboardLogs[todayStr][label];
-    if(existing && typeof existing === 'object'){ existing.note = noteVal; existing.date = todayStr; }
-    else if(existing){ DATA.dashboardLogs[todayStr][label] = { seg: existing, note: noteVal, date: todayStr }; }
-    else { DATA.dashboardLogs[todayStr][label] = { note: noteVal, date: todayStr }; }
-    saveData(); DATA._settingsDirty = true; if(cloudSpace && !cloudSyncLock){ cloudSyncNow(); }
-    openSubPanel('custom_' + idx);
+    var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
+    existing.note = noteVal; existing.date = g.todayStr;
+    g.log[g.label] = existing;
+    window._dashAfterSave(); openSubPanel('custom_' + idx);
 };
-window.dashSetEmoji = function(idx, label, emoji){
-    var today = new Date();
-    var todayStr = today.getFullYear() + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
-    if(!DATA.dashboardLogs) DATA.dashboardLogs = {};
-    if(!DATA.dashboardLogs[todayStr]) DATA.dashboardLogs[todayStr] = {};
-    var existing = DATA.dashboardLogs[todayStr][label] || {};
-    if(typeof existing === 'object'){ existing.emoji = emoji; existing.date = todayStr; }
-    else { existing = { emoji: emoji, note: '', date: todayStr }; }
-    DATA.dashboardLogs[todayStr][label] = existing;
-    saveData(); DATA._settingsDirty = true; if(cloudSpace && !cloudSyncLock){ cloudSyncNow(); }
-    var lastPeriod = getLastPeriod(); var settings = getEffectiveSettings();
-    var nextPeriod = lastPeriod ? getNextPeriod(lastPeriod, settings) : null;
-    renderDashboard(lastPeriod, settings, nextPeriod, {day:0,phase:'none'});
-    openSubPanel('custom_' + idx);
+window.dashSetEmoji = function(idx, optIdx){
+    var g = window._dashGetLogObj(idx); if(!g) return;
+    var preset = INTELLIGENT_PRESETS[g.label] || {};
+    var opt = (preset.options || [])[optIdx]; if(!opt) return;
+    var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
+    existing.emoji = opt; existing.date = g.todayStr;
+    g.log[g.label] = existing;
+    window._dashAfterSave(); openSubPanel('custom_' + idx);
 };
-window.dashToggleTag = function(idx, label, tag){
-    var today = new Date();
-    var todayStr = today.getFullYear() + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
-    if(!DATA.dashboardLogs) DATA.dashboardLogs = {};
-    if(!DATA.dashboardLogs[todayStr]) DATA.dashboardLogs[todayStr] = {};
-    var existing = DATA.dashboardLogs[todayStr][label] || { tags: [], date: todayStr };
+window.dashToggleTag = function(idx, optIdx){
+    var g = window._dashGetLogObj(idx); if(!g) return;
+    var preset = INTELLIGENT_PRESETS[g.label] || {};
+    var opt = (preset.options || [])[optIdx]; if(!opt) return;
+    var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : { tags: [] };
     if(!existing.tags) existing.tags = [];
-    var pos = existing.tags.indexOf(tag);
-    if(pos >= 0) existing.tags.splice(pos, 1); else existing.tags.push(tag);
-    existing.date = todayStr;
-    DATA.dashboardLogs[todayStr][label] = existing;
-    saveData(); DATA._settingsDirty = true; if(cloudSpace && !cloudSyncLock){ cloudSyncNow(); }
-    openSubPanel('custom_' + idx);
+    var pos = existing.tags.indexOf(opt);
+    if(pos >= 0) existing.tags.splice(pos, 1); else existing.tags.push(opt);
+    existing.date = g.todayStr;
+    g.log[g.label] = existing;
+    window._dashAfterSave(); openSubPanel('custom_' + idx);
 };
-window.dashSaveNumber = function(idx, label){
-    var input = $('dash-number-input');
-    if(!input) return;
+window.dashSaveNumber = function(idx){
+    var input = document.getElementById('dash-number-input');
+    var g = window._dashGetLogObj(idx); if(!g || !input) return;
     var val = input.value.trim();
-    if(!val){ toast('请输入数字'); return; }
-    var today = new Date();
-    var todayStr = today.getFullYear() + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
-    if(!DATA.dashboardLogs) DATA.dashboardLogs = {};
-    if(!DATA.dashboardLogs[todayStr]) DATA.dashboardLogs[todayStr] = {};
-    DATA.dashboardLogs[todayStr][label] = { value: val, date: todayStr };
-    saveData(); DATA._settingsDirty = true; if(cloudSpace && !cloudSyncLock){ cloudSyncNow(); }
-    toast('已保存');
-    openSubPanel('custom_' + idx);
+    if(!val){ alert('请输入数字'); return; }
+    g.log[g.label] = { value: val, date: g.todayStr };
+    window._dashAfterSave(); openSubPanel('custom_' + idx);
 };
-window.dashSetMulti = function(idx, label, fieldIdx, option){
-    var today = new Date();
-    var todayStr = today.getFullYear() + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
-    if(!DATA.dashboardLogs) DATA.dashboardLogs = {};
-    if(!DATA.dashboardLogs[todayStr]) DATA.dashboardLogs[todayStr] = {};
-    var existing = DATA.dashboardLogs[todayStr][label] || { date: todayStr };
-    existing['f_' + fieldIdx] = option;
-    existing.date = todayStr;
-    DATA.dashboardLogs[todayStr][label] = existing;
-    saveData(); DATA._settingsDirty = true; if(cloudSpace && !cloudSyncLock){ cloudSyncNow(); }
-    openSubPanel('custom_' + idx);
+window.dashSetMulti = function(idx, fieldIdx, optIdx){
+    var g = window._dashGetLogObj(idx); if(!g) return;
+    var preset = INTELLIGENT_PRESETS[g.label] || {};
+    var field = (preset.fields || [])[fieldIdx]; if(!field) return;
+    var opt = field.options ? field.options[optIdx] : null; if(!opt) return;
+    var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
+    existing['f_' + fieldIdx] = opt; existing.date = g.todayStr;
+    g.log[g.label] = existing;
+    window._dashAfterSave(); openSubPanel('custom_' + idx);
 };
-window.dashSaveMultiNote = function(idx, label){
-    var input = $('dash-note-input');
-    if(!input) { openSubPanel('custom_' + idx); return; }
-    var noteVal = input.value.trim();
-    var today = new Date();
-    var todayStr = today.getFullYear() + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
-    if(!DATA.dashboardLogs) DATA.dashboardLogs = {};
-    if(!DATA.dashboardLogs[todayStr]) DATA.dashboardLogs[todayStr] = {};
-    var existing = DATA.dashboardLogs[todayStr][label] || { date: todayStr };
-    existing.note = noteVal; existing.date = todayStr;
-    DATA.dashboardLogs[todayStr][label] = existing;
-    saveData(); DATA._settingsDirty = true; if(cloudSpace && !cloudSyncLock){ cloudSyncNow(); }
-    openSubPanel('custom_' + idx);
-};
-window.dashSaveTextarea = function(idx, label){
-    var input = $('dash-textarea-input');
-    if(!input) return;
+window.dashSaveTextarea = function(idx){
+    var input = document.getElementById('dash-textarea-input');
+    var g = window._dashGetLogObj(idx); if(!g || !input) return;
     var val = input.value.trim();
-    var today = new Date();
-    var todayStr = today.getFullYear() + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
-    if(!DATA.dashboardLogs) DATA.dashboardLogs = {};
-    if(!DATA.dashboardLogs[todayStr]) DATA.dashboardLogs[todayStr] = {};
-    if(val){ DATA.dashboardLogs[todayStr][label] = { text: val, date: todayStr }; }
-    else { delete DATA.dashboardLogs[todayStr][label]; if(!Object.keys(DATA.dashboardLogs[todayStr]).length) delete DATA.dashboardLogs[todayStr]; }
-    saveData(); DATA._settingsDirty = true; if(cloudSpace && !cloudSyncLock){ cloudSyncNow(); }
-    toast('已保存');
-    openSubPanel('custom_' + idx);
+    if(val){ g.log[g.label] = { text: val, date: g.todayStr }; }
+    else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
+    window._dashAfterSave(); openSubPanel('custom_' + idx);
 };
-window.dashSaveText = function(idx, label){
-    var input = $('dash-text-input');
-    if(!input) return;
+window.dashSaveText = function(idx){
+    var input = document.getElementById('dash-text-input');
+    var g = window._dashGetLogObj(idx); if(!g || !input) return;
     var val = input.value.trim();
-    var today = new Date();
-    var todayStr = today.getFullYear() + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
-    if(!DATA.dashboardLogs) DATA.dashboardLogs = {};
-    if(!DATA.dashboardLogs[todayStr]) DATA.dashboardLogs[todayStr] = {};
-    if(val){ DATA.dashboardLogs[todayStr][label] = val; }
-    else { delete DATA.dashboardLogs[todayStr][label]; if(!Object.keys(DATA.dashboardLogs[todayStr]).length) delete DATA.dashboardLogs[todayStr]; }
-    saveData(); DATA._settingsDirty = true; if(cloudSpace && !cloudSyncLock){ cloudSyncNow(); }
-    toast('已保存');
-    openSubPanel('custom_' + idx);
+    if(val){ g.log[g.label] = val; }
+    else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
+    window._dashAfterSave(); openSubPanel('custom_' + idx);
 };
 window.saveDashTrackLog = function(idx){
     var input = $('dash-track-input');
