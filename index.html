@@ -6733,7 +6733,7 @@ window.openSubPanel = function(id){
                 body += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">';
                 for(var ti = 0; ti < preset.options.length; ti++){
                     var tagSel = curTags.indexOf(preset.options[ti]) >= 0;
-                    body += '<button onclick="dashToggleTag(' + idx + ',' + ti + ')" style="padding:8px 14px;border:2px solid ' + (tagSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (tagSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:16px;font-size:0.8rem;color:' + (tagSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + preset.options[ti] + '</button>';
+                    body += '<button data-tag="' + ti + '" onclick="dashToggleTag(' + idx + ',' + ti + ')" style="padding:8px 14px;border:2px solid ' + (tagSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (tagSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:16px;font-size:0.8rem;color:' + (tagSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + preset.options[ti] + '</button>';
                 }
                 body += '</div>';
                 var tagNote = (typeof todayVal === 'object' && todayVal.note) ? escapeHtml(todayVal.note) : '';
