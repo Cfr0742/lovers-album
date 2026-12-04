@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -41,25 +41,25 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 </script>
 <style>
 :root {
-    --theme: #FFB5C5;
-    --theme-deep: #FF6B8A;
+    --theme: #f8bbd0;
+    --theme-deep: #f06292;
     --theme-tint-l: rgba(255,182,205,0.6);
     --theme-tint-m: rgba(255,161,199,0.42);
     --theme-tint-d: rgba(206,183,255,0.45);
-    --theme-light: #FFE8EE;
-    --theme-bg: #FFFBF7;
-    --theme-bg-grad: radial-gradient(120% 90% at 10% 0%, #ffe4ec 0%, rgba(255,228,236,0) 55%), radial-gradient(100% 80% at 95% 15%, #ffe9ee 0%, rgba(255,233,238,0) 50%), linear-gradient(160deg, #FFFBF7 30%, #FFEFD5 100%);
+    --theme-light: #fce4ec;
+    --theme-bg: #fff5f7;
+    --theme-bg-grad: radial-gradient(120% 90% at 10% 0%, #ffe4ec 0%, rgba(255,228,236,0) 55%), radial-gradient(100% 80% at 95% 15%, #ffe9ee 0%, rgba(255,233,238,0) 50%), linear-gradient(160deg, #fff5f7 30%, #ffeef3 100%);
     --theme-blob: radial-gradient(circle at 15% 18%, rgba(255,182,205,0.85) 0%, rgba(255,182,205,0) 30%), radial-gradient(circle at 82% 20%, rgba(255,161,199,0.7) 0%, rgba(255,161,199,0) 26%), radial-gradient(circle at 65% 78%, rgba(255,205,164,0.6) 0%, rgba(255,205,164,0) 26%), radial-gradient(circle at 28% 82%, rgba(206,183,255,0.6) 0%, rgba(206,183,255,0) 28%), radial-gradient(circle at 50% 50%, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 100%);
     --theme-blob-2: radial-gradient(circle at 88% 72%, rgba(255,140,180,0.55) 0%, rgba(255,140,180,0) 22%), radial-gradient(circle at 8% 62%, rgba(255,224,180,0.5) 0%, rgba(255,224,180,0) 24%), radial-gradient(circle at 55% 18%, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 60%);
-    --theme-card: rgba(255,255,255,0.78);
+    --theme-card: #ffffff;
     --theme-text: #4a3040;
     --theme-sub: #9e7d8b;
-    --theme-accent: #FF6B8A;
-    --theme-gradient: linear-gradient(135deg, #FFB5C5, #FF8FA5);
-    --tab-active: #FF6B8A;
+    --theme-accent: #ec407a;
+    --theme-gradient: linear-gradient(135deg, #f8bbd0, #f48fb1);
+    --tab-active: #f06292;
     --bubble-left: #fff;
     --bubble-right: #b3e5fc;
-    --shadow: 0 8px 24px rgba(255, 181, 197, 0.22);
+    --shadow: 0 2px 12px rgba(200, 150, 160, 0.15);
 }
 
 body.theme-blue {
@@ -73,14 +73,14 @@ body.theme-blue {
     --theme-bg-grad: radial-gradient(120% 90% at 10% 0%, #e3f1ff 0%, rgba(227,241,255,0) 55%), radial-gradient(100% 80% at 95% 15%, #e8f4ff 0%, rgba(232,244,255,0) 50%), linear-gradient(160deg, #f5f9ff 30%, #eaf4fd 100%);
     --theme-blob: radial-gradient(circle at 15% 18%, rgba(170,215,255,0.85) 0%, rgba(170,215,255,0) 30%), radial-gradient(circle at 82% 20%, rgba(140,200,255,0.7) 0%, rgba(140,200,255,0) 26%), radial-gradient(circle at 65% 78%, rgba(150,215,210,0.6) 0%, rgba(150,215,210,0) 26%), radial-gradient(circle at 28% 82%, rgba(174,167,255,0.6) 0%, rgba(174,167,255,0) 28%), radial-gradient(circle at 50% 50%, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 100%);
     --theme-blob-2: radial-gradient(circle at 88% 72%, rgba(120,185,255,0.55) 0%, rgba(120,185,255,0) 22%), radial-gradient(circle at 8% 62%, rgba(160,220,230,0.5) 0%, rgba(160,220,230,0) 24%), radial-gradient(circle at 55% 18%, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 60%);
-    --theme-card: rgba(255,255,255,0.78);
+    --theme-card: #ffffff;
     --theme-text: #263545;
     --theme-sub: #6d8ca8;
     --theme-accent: #1e88e5;
     --theme-gradient: linear-gradient(135deg, #bbdefb, #64b5f6);
     --tab-active: #42a5f5;
     --bubble-right: #c8e6c9;
-    --shadow: 0 8px 24px rgba(255, 181, 197, 0.22);
+    --shadow: 0 2px 12px rgba(100, 150, 200, 0.15);
 }
 
 body.theme-purple {
@@ -335,7 +335,7 @@ body::after {
     margin: 8px 4px 6px;
     padding: 24px 18px 18px;
     text-align: center;
-    border-radius: 28px;
+    border-radius: 34px;
     position: relative;
     overflow: hidden;
     color: var(--theme-text);
@@ -438,7 +438,7 @@ body::after {
 .home-entry-card {
     display: flex; justify-content: space-between; align-items: center;
     margin: 0 4px 8px; padding: 14px 16px;
-    border-radius: 20px;
+    border-radius: 18px;
     background: linear-gradient(145deg, rgba(255,255,255,0.3), rgba(255,255,255,0.08));
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
@@ -491,7 +491,7 @@ body::after {
     background: linear-gradient(145deg, rgba(255,255,255,0.32), rgba(255,255,255,0.08));
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    border-radius: 20px;
+    border-radius: 16px;
     padding: 16px;
     border: 1px solid rgba(255,255,255,0.6);
     box-shadow: 0 10px 22px -8px rgba(0,0,0,0.12), inset 2px 2px 8px rgba(255,255,255,0.7), inset -3px -4px 8px rgba(120,100,140,0.1);
@@ -991,7 +991,7 @@ body::after {
 }
 .chat-msg .bubble {
     padding: 10px 14px;
-    border-radius: 20px;
+    border-radius: 16px;
     font-size:0.9rem;
     line-height:1.45;
     word-break: break-all;
@@ -1172,7 +1172,7 @@ body::after {
     background: linear-gradient(145deg, rgba(255,255,255,0.34), rgba(180,200,255,0.18));
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    border-radius: 20px;
+    border-radius: 18px;
     margin-bottom: 14px;
     border: 1px solid rgba(255,255,255,0.6);
     box-shadow: 0 10px 22px -8px rgba(0,0,0,0.12), inset 2px 2px 8px rgba(255,255,255,0.7), inset -3px -4px 8px rgba(120,100,150,0.1);
@@ -1381,7 +1381,7 @@ body.no-glass * {
 
 /* ===== 贴心 Tab ===== */
 .period-page { padding: 12px 16px 12px; overflow-y: hidden; flex: 1; display: flex; flex-direction: column; gap: 8px; }
-.period-phase-card { border-radius: 20px; padding: 12px 16px; text-align: center; color: #fff; position: relative; overflow: hidden; }
+.period-phase-card { border-radius: 16px; padding: 12px 16px; text-align: center; color: #fff; position: relative; overflow: hidden; }
 .period-phase-card.phase-period { background: linear-gradient(135deg, #f06292, #e91e63); }
 .period-phase-card.phase-safe { background: linear-gradient(135deg, #81c784, #43a047); }
 .period-phase-card.phase-fertile { background: linear-gradient(135deg, #ba68c8, #8e24aa); }
@@ -1411,7 +1411,7 @@ body.no-glass * {
     background: linear-gradient(145deg, rgba(255,205,220,0.45), rgba(255,255,255,0.10));
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
-    border-radius: 20px;
+    border-radius: 18px;
     padding: 10px;
     border: 1px solid rgba(255,255,255,0.6);
     box-shadow: 0 10px 22px -8px rgba(0,0,0,0.12), inset 2px 2px 8px rgba(255,255,255,0.7), inset -3px -4px 8px rgba(160,100,130,0.18);
@@ -1470,7 +1470,7 @@ body.no-glass * {
     background: linear-gradient(145deg, rgba(255,215,225,0.42), rgba(255,255,255,0.10));
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
-    border-radius: 20px;
+    border-radius: 18px;
     padding: 16px;
     border: 1px solid rgba(255,255,255,0.6);
     box-shadow: 0 10px 22px -8px rgba(0,0,0,0.12), inset 2px 2px 8px rgba(255,255,255,0.7), inset -3px -4px 8px rgba(160,100,130,0.18);
@@ -1513,7 +1513,7 @@ body.no-glass * {
     background: linear-gradient(145deg, rgba(255,220,230,0.40), rgba(255,255,255,0.10));
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
-    border-radius: 20px;
+    border-radius: 18px;
     padding: 16px;
     border: 1px solid rgba(255,255,255,0.6);
     box-shadow: 0 10px 22px -8px rgba(0,0,0,0.12), inset 2px 2px 8px rgba(255,255,255,0.7), inset -3px -4px 8px rgba(160,100,130,0.18);
@@ -1622,7 +1622,7 @@ body.no-glass * {
     background: linear-gradient(145deg, rgba(255,255,255,0.55), rgba(255,255,255,0.12));
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
-    border-radius: 20px;
+    border-radius: 18px;
     box-shadow:0 8px 30px rgba(0,0,0,0.2), inset 1px 1px 4px rgba(255,255,255,0.8);
     padding:12px; z-index:99999; width:280px; max-height:340px; overflow-y:auto;
     border: 1px solid rgba(255,255,255,0.6);
@@ -1666,112 +1666,6 @@ body.no-glass * {
 .custom-select-menu .add-option-row input { flex:1; padding:4px 6px; border:1px solid rgba(255,255,255,0.6); border-radius:4px; font-size:13px; min-width:0; background: rgba(255,255,255,0.35); }
 .custom-select-menu .add-option-row input:first-child { width:46px; flex:none; text-align:center; }
 .custom-select-menu .add-option-row button { padding:4px 8px; background:#f48fb1; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:13px; }
-
-/* ===== 美化新增动画 ===== */
-@keyframes heartPop {
-    0% { transform: translateY(0) scale(0.5); opacity: 0; }
-    40% { transform: translateY(-8px) scale(1.2); opacity: 1; }
-    100% { transform: translateY(-12px) scale(0.8); opacity: 0; }
-}
-@keyframes tabPulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.15); }
-    100% { transform: scale(1); }
-}
-@keyframes countUp {
-    from { transform: translateY(20px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-}
-@keyframes periodBreathe {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 138, 0.5); }
-    50% { box-shadow: 0 0 0 8px rgba(255, 107, 138, 0); }
-}
-@keyframes floatY {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-}
-@keyframes slideUp {
-    from { transform: translateY(20px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-}
-
-/* Tab 选中图标爱心 */
-.tab-item.active .tab-icon::after {
-    content: '💕';
-    position: absolute;
-    bottom: -4px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 12px;
-    animation: heartPop 1.2s ease-out infinite;
-}
-.tab-item.active .tab-icon {
-    color: var(--theme-deep) !important;
-    animation: tabPulse 0.4s ease-out;
-}
-.tab-item .tab-icon {
-    position: relative;
-    display: inline-block;
-    transition: all 0.25s ease;
-}
-
-/* Tab Bar 毛玻璃背景 */
-.bottom-tab-bar {
-    background: rgba(255,255,255,0.72) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(1.2) !important;
-    backdrop-filter: blur(20px) saturate(1.2) !important;
-    border-top: 1px solid rgba(255,181,197,0.25);
-    padding-bottom: env(safe-area-inset-bottom);
-}
-
-/* together 数字滚动动画 */
-.together-num {
-    animation: countUp 0.8s ease-out;
-}
-
-/* 首页卡片入场 */
-.home-entry-card {
-    animation: slideUp 0.5s ease-out both;
-}
-.home-entry-card:nth-child(1) { animation-delay: 0.1s; }
-.home-entry-card:nth-child(2) { animation-delay: 0.15s; }
-.home-entry-card:nth-child(3) { animation-delay: 0.2s; }
-.home-entry-card:nth-child(4) { animation-delay: 0.25s; }
-.home-entry-card:nth-child(5) { animation-delay: 0.3s; }
-.home-entry-card:nth-child(6) { animation-delay: 0.35s; }
-
-/* 仪表盘卡片悬停 */
-.dash-card {
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-.dash-card:active {
-    transform: scale(0.96);
-}
-
-/* 日历今天脉动 */
-.calendar-day.today {
-    animation: periodBreathe 2s ease-in-out infinite;
-}
-
-/* entry-card 悬停 */
-.home-entry-card:hover {
-    transform: translateY(-2px);
-}
-.home-entry-card:active {
-    transform: translateY(0);
-}
-
-
-.profile-section-title {
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--theme-deep, #FF6B8A);
-    padding: 16px 20px 6px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    opacity: 0.85;
-}
-
 </style>
 </head>
 <body onload="initApp()">
@@ -1792,7 +1686,7 @@ body.no-glass * {
 <div id="password-screen" class="screen">
     <div class="password-box">
         <h2><span class="emoji-editable" data-key="pwd_lock">🔒</span> 这是属于我们的小秘密</h2>
-        <input type="password" id="password-input" placeholder="请输入密码" onkeydown="if(event.key===\'Enter\')checkPassword()">
+        <input type="password" id="password-input" placeholder="请输入密码" onkeydown="if(event.key==='Enter')checkPassword()">
         <button onclick="checkPassword()">进入</button>
         <p class="hint">忘记密码？清除浏览器数据即可</p>
     </div>
@@ -1803,8 +1697,8 @@ body.no-glass * {
     <div class="password-box">
         <h2>💕 我们的纪念册</h2>
         <p class="hint" style="margin-bottom:14px;">请先登录，才能进入你的空间</p>
-        <input type="email" id="login-email" placeholder="邮箱" autocomplete="email" onkeydown="if(event.key===\'Enter\')doLoginSubmit()">
-        <input type="password" id="login-pass" placeholder="密码" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')doLoginSubmit()">
+        <input type="email" id="login-email" placeholder="邮箱" autocomplete="email" onkeydown="if(event.key==='Enter')doLoginSubmit()">
+        <input type="password" id="login-pass" placeholder="密码" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLoginSubmit()">
         <button onclick="doLoginSubmit()">登录</button>
         <p class="hint" style="margin-top:12px;"><a class="auth-link" href="javascript:void(0)" onclick="showScreen('register-screen')">没有账号？注册</a></p>
         <div id="login-status" class="hint" style="margin-top:8px;min-height:1.2em;"></div>
@@ -1816,8 +1710,8 @@ body.no-glass * {
     <div class="password-box">
         <h2>💕 注册账号</h2>
         <p class="hint" style="margin-bottom:14px;">注册后直接进入你的专属空间</p>
-        <input type="email" id="reg-email" placeholder="邮箱" autocomplete="email" onkeydown="if(event.key===\'Enter\')doRegisterSubmit()">
-        <input type="password" id="reg-pass" placeholder="密码（至少 6 位）" autocomplete="new-password" onkeydown="if(event.key===\'Enter\')doRegisterSubmit()">
+        <input type="email" id="reg-email" placeholder="邮箱" autocomplete="email" onkeydown="if(event.key==='Enter')doRegisterSubmit()">
+        <input type="password" id="reg-pass" placeholder="密码（至少 6 位）" autocomplete="new-password" onkeydown="if(event.key==='Enter')doRegisterSubmit()">
         <button onclick="doRegisterSubmit()">注册</button>
         <p class="hint" style="margin-top:12px;"><a class="auth-link" href="javascript:void(0)" onclick="showScreen('login-screen')">已有账号？登录</a></p>
         <div id="reg-status" class="hint" style="margin-top:8px;min-height:1.2em;"></div>
@@ -1832,7 +1726,7 @@ body.no-glass * {
         <div id="my-pair-id-box" style="font-size:1.05rem;font-weight:600;margin-bottom:10px;min-height:1.5em;color:var(--theme-text);"></div>
         <div id="pair-actions">
             <button onclick="cloudGeneratePairId()">生成 / 复制我的配对 ID</button>
-            <input type="text" id="pair-code" placeholder="输入对方的配对 ID 加入" onkeydown="if(event.key===\'Enter\')doPairSubmit()">
+            <input type="text" id="pair-code" placeholder="输入对方的配对 ID 加入" onkeydown="if(event.key==='Enter')doPairSubmit()">
             <button onclick="doPairSubmit()">加入配对</button>
         </div>
         <button id="unpair-btn" class="danger-btn" style="display:none;" onclick="doUnpair()">断开关联</button>
@@ -2001,85 +1895,6 @@ body.no-glass * {
                         <div class="profile-header-acct" id="profile-header-acct"></div>
                     </div>
                     <span class="profile-header-arrow" onclick="event.stopPropagation();openProfileSub('account')">〉</span>
-                </div>
-                <div class="settings-list">
-                    <div class="settings-item" onclick="openProfileSub('settings')">
-                        <span class="settings-item-icon">⚙️</span>
-                        <span class="settings-item-text">设置</span>
-                        <span class="settings-item-arrow">〉</span>
-                    </div>
-                </div>
-            </div>>
-                </div>
-
-                <div class="profile-section-title">💞 情侣</div>
-                <div class="settings-list">
-                    <div class="settings-item" onclick="openPeriodPlusMenu(event)">
-                        <span class="settings-item-icon">🔗</span>
-                        <span class="settings-item-text">情侣配对</span>
-                        <span class="settings-item-arrow">〉</span>
-                    </div>
-                </div>
-
-                <div class="profile-section-title">📅 纪念日</div>
-                <div class="settings-list">
-                    <div class="settings-item" onclick="openProfileSub('date')">
-                        <span class="settings-item-icon">💖</span>
-                        <span class="settings-item-text">恋爱起始日期</span>
-                        <span class="settings-item-arrow">〉</span>
-                    </div>
-                </div>
-
-                <div class="profile-section-title">🎨 外观</div>
-                <div class="settings-list">
-                    <div class="settings-item" onclick="openProfileSub('general')">
-                        <span class="settings-item-icon">🎨</span>
-                        <span class="settings-item-text">主题颜色 / 背景图片</span>
-                        <span class="settings-item-arrow">〉</span>
-                    </div>
-                </div>
-
-                <div class="profile-section-title">🌸 贴心设置</div>
-                <div class="settings-list">
-                    <div class="settings-item" onclick="openPeriodSettings()">
-                        <span class="settings-item-icon">⚙️</span>
-                        <span class="settings-item-text">周期 / 经期天数 / 智能预测</span>
-                        <span class="settings-item-arrow">〉</span>
-                    </div>
-                </div>
-
-                <div class="profile-section-title">🔒 隐私与数据</div>
-                <div class="settings-list">
-                    <div class="settings-item" onclick="openProfileSub('privacy')">
-                        <span class="settings-item-icon">🔒</span>
-                        <span class="settings-item-text">页面密码</span>
-                        <span class="settings-item-arrow">〉</span>
-                    </div>
-                    <div class="settings-item" onclick="openProfileSub('data')">
-                        <span class="settings-item-icon">📦</span>
-                        <span class="settings-item-text">数据导入 / 导出 / 分享</span>
-                        <span class="settings-item-arrow">〉</span>
-                    </div>
-                </div>
-
-                <div class="profile-section-title">🤖 AI</div>
-                <div class="settings-list">
-                    <div class="settings-item" onclick="openAiKeyDialog()">
-                        <span class="settings-item-icon">🔑</span>
-                        <span class="settings-item-text">AI API 密钥</span>
-                        <span class="settings-item-arrow">〉</span>
-                    </div>
-                </div>
-
-                <div class="profile-section-title">👤 账号</div>
-                <div class="settings-list">
-                    <div class="settings-item" onclick="openProfileSub('account')">
-                        <span class="settings-item-icon">🔄</span>
-                        <span class="settings-item-text">切换账号 / 注销</span>
-                        <span class="settings-item-arrow">〉</span>
-                    </div>
-                </div>
-            </div>>
                 </div>
                 <div class="settings-list">
                     <div class="settings-item" onclick="openProfileSub('settings')">
@@ -2342,7 +2157,7 @@ body.no-glass * {
         <div id="chat-container" class="chat-container" onclick="$('emoji-picker').style.display='none'"></div>
         <div class="chat-input-row">
             <button class="emoji-btn" onclick="toggleEmojiPicker()" title="表情">😊</button>
-            <textarea id="chat-msg-input" rows="1" placeholder="想对TA说点什么..." onkeydown="if(event.key===\'Enter\'&&!event.shiftKey){event.preventDefault();addChatMsg();}" oninput="autoResizeChatInput()"></textarea>
+            <textarea id="chat-msg-input" rows="1" placeholder="想对TA说点什么..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();addChatMsg();}" oninput="autoResizeChatInput()"></textarea>
             <button onclick="addChatMsg()">发送</button>
         </div>
         <div class="emoji-picker" id="emoji-picker" style="display:none"></div>
@@ -2371,7 +2186,7 @@ body.no-glass * {
         </div>
         <div id="ai-chat-container" class="chat-container"></div>
         <div class="chat-input-row">
-            <textarea id="ai-chat-input" rows="1" placeholder="和 AI 聊聊..." onkeydown="if(event.key===\'Enter\'&&!event.shiftKey){event.preventDefault();sendAiMessage();}" oninput="autoResizeAiInput()"></textarea>
+            <textarea id="ai-chat-input" rows="1" placeholder="和 AI 聊聊..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAiMessage();}" oninput="autoResizeAiInput()"></textarea>
             <button id="ai-send-btn" onclick="sendAiMessage()">发送</button>
         </div>
     </div>
@@ -4024,199 +3839,22 @@ window.getPhaseInfo = function(phase, day, settings){
     return r;
 };
 
-window.calcPredictionAdjustment = function(settings){
-    var adjustments = [];
-    var logs = DATA.dashboardLogs || {};
-    var today = new Date();
-    for(var d = 0; d < 14; d++){
-        var cd = new Date(today); cd.setDate(cd.getDate() - d);
-        var ds = cd.getFullYear() + '-' + pad(cd.getMonth()+1) + '-' + pad(cd.getDate());
-        if(logs[ds] && logs[ds]['紧急避孕药']){
-            adjustments.push({factor: '紧急避孕药', days: '⚠️ 周期可能乱 5-10 天，预测锁定'});
-            return { hasEmergency: true, adjustments: adjustments, totalAdjust: 0 };
-        }
-    }
-    var sleepLow = 0;
-    for(var d = 0; d < 7; d++){
-        var cd = new Date(today); cd.setDate(cd.getDate() - d);
-        var ds = cd.getFullYear() + '-' + pad(cd.getMonth()+1) + '-' + pad(cd.getDate());
-        if(logs[ds] && logs[ds]['睡眠']){
-            var sv = logs[ds]['睡眠'];
-            if(sv === '<6h' || (typeof sv === 'object' && sv.seg === '<6h')) sleepLow++;
-        }
-    }
-    if(sleepLow >= 3) adjustments.push({factor: '近7天熬夜 ' + sleepLow + ' 天', days: '+1'});
-    var stressHigh = 0;
-    for(var d = 0; d < 7; d++){
-        var cd = new Date(today); cd.setDate(cd.getDate() - d);
-        var ds = cd.getFullYear() + '-' + pad(cd.getMonth()+1) + '-' + pad(cd.getDate());
-        if(logs[ds] && logs[ds]['压力']){
-            var pv = logs[ds]['压力'];
-            if(pv === '高' || (typeof pv === 'object' && pv.seg === '高')) stressHigh++;
-        }
-    }
-    if(stressHigh >= 2) adjustments.push({factor: '近7天压力高 ' + stressHigh + ' 天', days: '+1'});
-    var hadFever = false;
-    for(var d = 0; d < 7; d++){
-        var cd = new Date(today); cd.setDate(cd.getDate() - d);
-        var ds = cd.getFullYear() + '-' + pad(cd.getMonth()+1) + '-' + pad(cd.getDate());
-        if(logs[ds] && logs[ds]['症状']){
-            var sy = logs[ds]['症状'];
-            if((typeof sy === 'object' && sy.tags && sy.tags.indexOf('发烧') >= 0) || (typeof sy === 'string' && sy.indexOf('发烧') >= 0)){ hadFever = true; break; }
-        }
-    }
-    if(hadFever) adjustments.push({factor: '近期发烧', days: '+1'});
-    var cafHigh = 0;
-    for(var d = 0; d < 3; d++){
-        var cd = new Date(today); cd.setDate(cd.getDate() - d);
-        var ds = cd.getFullYear() + '-' + pad(cd.getMonth()+1) + '-' + pad(cd.getDate());
-        if(logs[ds] && logs[ds]['咖啡因']){
-            var cv = logs[ds]['咖啡因'];
-            if(cv === '3杯+' || (typeof cv === 'object' && cv.seg === '3杯+')) cafHigh++;
-        }
-    }
-    if(cafHigh >= 2) adjustments.push({factor: '咖啡因过量 ' + cafHigh + ' 天', days: '-1'});
-    var hadHeavyBooze = false;
-    for(var d = 0; d < 7; d++){
-        var cd = new Date(today); cd.setDate(cd.getDate() - d);
-        var ds = cd.getFullYear() + '-' + pad(cd.getMonth()+1) + '-' + pad(cd.getDate());
-        if(logs[ds] && logs[ds]['酒精']){
-            var av = logs[ds]['酒精'];
-            if(av === '大量' || (typeof av === 'object' && av.seg === '大量')){ hadHeavyBooze = true; break; }
-        }
-    }
-    if(hadHeavyBooze) adjustments.push({factor: '近期大量饮酒', days: '+1'});
-    var dietRestrict = 0;
-    for(var d = 0; d < 5; d++){
-        var cd = new Date(today); cd.setDate(cd.getDate() - d);
-        var ds = cd.getFullYear() + '-' + pad(cd.getMonth()+1) + '-' + pad(cd.getDate());
-        if(logs[ds] && logs[ds]['饮食']){
-            var dv = logs[ds]['饮食'];
-            if(dv === '节食' || (typeof dv === 'object' && dv.seg === '节食')) dietRestrict++;
-        }
-    }
-    if(dietRestrict >= 3) adjustments.push({factor: '节食 ' + dietRestrict + ' 天', days: '+1'});
-    var heavyEx = 0;
-    for(var d = 0; d < 7; d++){
-        var cd = new Date(today); cd.setDate(cd.getDate() - d);
-        var ds = cd.getFullYear() + '-' + pad(cd.getMonth()+1) + '-' + pad(cd.getDate());
-        if(logs[ds] && logs[ds]['运动']){
-            var ex = logs[ds]['运动'];
-            if(ex === '重' || (typeof ex === 'object' && ex.seg === '重')) heavyEx++;
-        }
-    }
-    if(heavyEx >= 3) adjustments.push({factor: '高强度运动 ' + heavyEx + ' 天', days: '+1'});
-    var hadJetlag = false;
-    for(var d = 0; d < 5; d++){
-        var cd = new Date(today); cd.setDate(cd.getDate() - d);
-        var ds = cd.getFullYear() + '-' + pad(cd.getMonth()+1) + '-' + pad(cd.getDate());
-        if(logs[ds] && logs[ds]['时差']){ hadJetlag = true; break; }
-    }
-    if(hadJetlag) adjustments.push({factor: '近期时差', days: '+1'});
-    var moodLow = 0;
-    for(var d = 0; d < 7; d++){
-        var cd = new Date(today); cd.setDate(cd.getDate() - d);
-        var ds = cd.getFullYear() + '-' + pad(cd.getMonth()+1) + '-' + pad(cd.getDate());
-        if(logs[ds] && logs[ds]['情绪']){
-            var mv = logs[ds]['情绪'];
-            if(mv === '😞' || mv === '😡' || mv === '😰' || (typeof mv === 'object' && ['😞','😡','😰'].indexOf(mv.emoji) >= 0)) moodLow++;
-        }
-    }
-    if(moodLow >= 3) adjustments.push({factor: '近期情绪低落 ' + moodLow + ' 天', days: '+1'});
-    var total = 0;
-    for(var i = 0; i < adjustments.length; i++){
-        var num = parseInt(adjustments[i].days);
-        if(!isNaN(num)) total += num;
-    }
-    return { hasEmergency: false, adjustments: adjustments, totalAdjust: total };
-};
-window.calcPersonalizedWeight = function(){
-    var recs = DATA.periodRecords || [];
-    if(recs.length < 3) return null;
-    recs = recs.slice().sort(function(a,b){ return new Date(a.start) - new Date(b.start); });
-    var cycles = [];
-    for(var i = 1; i < recs.length; i++){
-        var d1 = new Date(recs[i-1].start + 'T00:00:00');
-        var d2 = new Date(recs[i].start + 'T00:00:00');
-        cycles.push(Math.round((d2 - d1) / 86400000));
-    }
-    if(cycles.length < 2) return null;
-    var sum = 0; for(var i = 0; i < cycles.length; i++) sum += cycles[i];
-    return { avg: Math.round(sum / cycles.length), count: cycles.length };
-};
-window.detectOvulationByTemp = function(){
-    var logs = DATA.dashboardLogs || {};
-    var recs = DATA.periodRecords || [];
-    if(!recs.length) return null;
-    recs = recs.slice().sort(function(a,b){ return new Date(b.start) - new Date(a.start); });
-    var start = new Date(recs[0].start + 'T00:00:00');
-    var end = new Date();
-    var temps = [];
-    var cur = new Date(start);
-    while(cur <= end){
-        var ds = cur.getFullYear() + '-' + pad(cur.getMonth()+1) + '-' + pad(cur.getDate());
-        if(logs[ds] && logs[ds]['体温']){
-            var t = null;
-            if(typeof logs[ds]['体温'] === 'object'){ t = parseFloat(logs[ds]['体温'].value); }
-            else { t = parseFloat(logs[ds]['体温']); }
-            if(!isNaN(t)) temps.push({date: ds, temp: t});
-        }
-        cur.setDate(cur.getDate() + 1);
-    }
-    if(temps.length < 10) return null;
-    var preOvu = temps.slice(0, Math.floor(temps.length * 0.6));
-    var postOvu = temps.slice(Math.floor(temps.length * 0.6));
-    if(!preOvu.length || !postOvu.length) return null;
-    var preSum = 0; for(var i = 0; i < preOvu.length; i++) preSum += preOvu[i].temp;
-    var postSum = 0; for(var i = 0; i < postOvu.length; i++) postSum += postOvu[i].temp;
-    var preAvg = preSum / preOvu.length;
-    var postAvg = postSum / postOvu.length;
-    if(postAvg - preAvg < 0.3) return null;
-    return { ovulationDate: postOvu[0].date, preAvg: preAvg.toFixed(1), postAvg: postAvg.toFixed(1), confidence: Math.min(0.95, 0.5 + temps.length * 0.01) };
-};
 window.getNextPeriod = function(lastPeriod, settings){
     if(!lastPeriod) return null;
     var cycleDays = settings.cycleDays || 28;
     var periodDays = settings.periodDays || 5;
     var delay = lastPeriod.delayDays || 0;
     var start = new Date(lastPeriod.start + 'T00:00:00');
-    var adjust = calcPredictionAdjustment(settings);
-    var personalized = calcPersonalizedWeight();
-    var tempOvulation = detectOvulationByTemp();
-    var effectiveCycle = cycleDays;
-    if(personalized && personalized.count >= 3){ effectiveCycle = personalized.avg; }
-    var smartAdjust = delay + (adjust.hasEmergency ? 0 : adjust.totalAdjust);
-    var nextStart = new Date(start.getTime() + (effectiveCycle + smartAdjust) * 86400000);
+    var nextStart = new Date(start.getTime() + (cycleDays + delay) * 86400000);
     var nextEnd = new Date(nextStart.getTime() + (periodDays - 1) * 86400000);
+    var ovulation = new Date(nextStart.getTime() - 14 * 86400000);
     var currEnd = new Date(start.getTime() + (periodDays - 1) * 86400000);
-    var ovulation;
-    if(tempOvulation){ ovulation = new Date(tempOvulation.ovulationDate + 'T00:00:00'); }
-    else { ovulation = new Date(nextStart.getTime() - 14 * 86400000); }
-    var predictionLevel = 'basic';
-    var predictionNote = '';
-    if(adjust.hasEmergency){
-        predictionLevel = 'locked';
-        predictionNote = '⚠️ 因紧急避孕药，本次预测仅供参考';
-    } else if(tempOvulation){
-        predictionLevel = 'temp';
-        predictionNote = '基于体温曲线 + ' + (adjust.adjustments.length ? '生活因素修正' : '周期预测');
-    } else if(personalized && personalized.count >= 3 && adjust.adjustments.length){
-        predictionLevel = 'smart';
-        predictionNote = '基于过去 ' + personalized.count + ' 个周期 + 生活因素修正';
-    } else if(personalized && personalized.count >= 3){
-        predictionLevel = 'smart';
-        predictionNote = '基于过去 ' + personalized.count + ' 个周期';
-    } else {
-        predictionLevel = 'basic';
-        predictionNote = '基于平均周期（记录更多数据可提升准度）';
-    }
     return {
-        currStart: start, currEnd: currEnd,
-        nextStart: nextStart, nextEnd: nextEnd,
-        ovulation: ovulation,
-        adjustments: adjust, personalized: personalized, tempOvulation: tempOvulation,
-        predictionLevel: predictionLevel, predictionNote: predictionNote,
-        effectiveCycle: effectiveCycle
+        currStart: start,
+        currEnd: currEnd,
+        nextStart: nextStart,
+        nextEnd: nextEnd,
+        ovulation: ovulation
     };
 };
 
@@ -6757,7 +6395,8 @@ window.renderDashboard = function(lastPeriod, settings, nextPeriod, phaseData){
     var customItems = DATA.dashboardItems || [];
     for(var i = 0; i < customItems.length; i++){
         var item = customItems[i];
-                html += '<div class="dash-circle dash-custom" data-custom-idx="' + i + '" onclick="openSubPanel(\'custom_' + i + '\')" ontouchstart="dashTouchStart(event,' + i + ')" ontouchend="dashTouchEnd(event)" oncontextmenu="event.preventDefault();deleteDashboardItem(' + i + ');return false;"><span class="emoji">' + item.emoji + '</span><span class="lbl">' + item.label + '</span></div>';
+        var _t = new Date(); var _ts = _t.getFullYear()+'-'+pad(_t.getMonth()+1)+'-'+pad(_t.getDate()); var _todayVal = (DATA.dashboardLogs && DATA.dashboardLogs[_ts] && DATA.dashboardLogs[_ts][item.label]) || item.val || '';
+        html += '<div class="dash-circle dash-custom" data-custom-idx="' + i + '" onclick="openSubPanel(\'custom_' + i + '\')" ontouchstart="dashTouchStart(event,' + i + ')" ontouchend="dashTouchEnd(event)" oncontextmenu="event.preventDefault();deleteDashboardItem(' + i + ');return false;"><span class="emoji">' + item.emoji + '</span><span class="num">' + (_todayVal || '') + '</span><span class="lbl">' + item.label + '</span></div>';
     }
     container.innerHTML = html;
 };
@@ -6814,36 +6453,15 @@ window.openSubPanel = function(id){
         title = '📅 预测';
         if(nextPeriod){
             body = '<div class="sub-info-card">';
-            if(nextPeriod.predictionLevel === 'locked'){
-                body += '<div style="background:rgba(255,87,34,0.12);color:#d84315;padding:12px;border-radius:10px;font-size:0.85rem;margin-bottom:10px;">⚠️ ' + (nextPeriod.adjustments.adjustments.length && nextPeriod.adjustments.adjustments[0].days ? nextPeriod.adjustments.adjustments[0].days : '预测暂时锁定') + '</div>';
-            }
             body += '<div class="sub-info-row"><span>本次经期</span><span class="val">' + fmtDate(nextPeriod.currStart) + ' ~ ' + fmtDate(nextPeriod.currEnd) + '</span></div>';
-            if(nextPeriod.tempOvulation){
-                body += '<div class="sub-info-row"><span>排卵日(体温法)</span><span class="val" style="color:#6b9bff;">' + fmtDate(nextPeriod.ovulation) + '</span></div>';
-            } else {
-                body += '<div class="sub-info-row"><span>预计排卵</span><span class="val">' + fmtDate(nextPeriod.ovulation) + '</span></div>';
-            }
-            body += '<div class="sub-info-row"><span>下次经期</span><span class="val" style="font-weight:700;">' + fmtDate(nextPeriod.nextStart) + ' ~ ' + fmtDate(nextPeriod.nextEnd) + '</span></div>';
-            body += '<div class="sub-info-row"><span>预测依据</span><span class="val">' + nextPeriod.predictionNote + '</span></div>';
-            if(nextPeriod.effectiveCycle !== (settings.cycleDays || 28)){
-                body += '<div class="sub-info-row"><span>个性化周期</span><span class="val">' + nextPeriod.effectiveCycle + ' 天</span></div>';
-            }
+            body += '<div class="sub-info-row"><span>预计排卵</span><span class="val">' + fmtDate(nextPeriod.ovulation) + '</span></div>';
+            body += '<div class="sub-info-row"><span>下次经期</span><span class="val">' + fmtDate(nextPeriod.nextStart) + ' ~ ' + fmtDate(nextPeriod.nextEnd) + '</span></div>';
+            body += '<div class="sub-info-row"><span>周期长度</span><span class="val">' + (settings.cycleDays || 28) + ' 天</span></div>';
             body += '</div>';
-            if(nextPeriod.adjustments && nextPeriod.adjustments.adjustments.length && nextPeriod.predictionLevel !== 'locked'){
-                body += '<div class="sub-info-card" style="margin-top:10px;"><div style="font-size:0.8rem;color:var(--theme-sub);margin-bottom:6px;">📝 修正明细</div>';
-                for(var ai = 0; ai < nextPeriod.adjustments.adjustments.length; ai++){
-                    var adj = nextPeriod.adjustments.adjustments[ai];
-                    body += '<div class="sub-info-row"><span>' + adj.factor + '</span><span class="val">' + adj.days + '</span></div>';
-                }
-                body += '</div>';
-            }
-            if(nextPeriod.tempOvulation){
-                body += '<div class="sub-info-card" style="margin-top:10px;font-size:0.8rem;color:var(--theme-sub);">🌡️ 体温分析：低温段 ' + nextPeriod.tempOvulation.preAvg + '℃ → 高温段 ' + nextPeriod.tempOvulation.postAvg + '℃，置信度 ' + (nextPeriod.tempOvulation.confidence * 100).toFixed(0) + '%</div>';
-            }
         } else {
             body = '<div style="text-align:center;color:#bbb;padding:20px;">暂无预测数据</div>';
         }
-} else if(id === 'history'){
+    } else if(id === 'history'){
         title = '📋 历史';
         var recs = DATA.periodRecords || [];
         if(!recs.length){
@@ -6875,91 +6493,30 @@ window.openSubPanel = function(id){
         var customItems = DATA.dashboardItems || [];
         if(customItems[idx]){
             var item = customItems[idx];
-            var label = item.label;
-            title = item.emoji + ' ' + label;
+            title = item.emoji + ' ' + item.label;
             var today = new Date();
             var todayStr = today.getFullYear() + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
             var logs = DATA.dashboardLogs || {};
-            var todayVal = (logs[todayStr] && logs[todayStr][label]) ? logs[todayStr][label] : (item.val || '');
-            var preset = INTELLIGENT_PRESETS[label] || {type: 'text', placeholder: '输入内容'};
+            var todayVal = (logs[todayStr] && logs[todayStr][item.label]) ? logs[todayStr][item.label] : (item.val || '');
             body = '<div class="sub-info-card">';
             body += '<div class="sub-info-row"><span>今天 ' + todayStr + '</span></div>';
-            if(preset.type === 'toggle'){
-                var toggleOn = todayVal === true || (typeof todayVal === 'object' && todayVal.on);
-                body += '<div style="display:flex;align-items:center;gap:12px;margin-top:10px;">';
-                body += '<button data-toggle="1" onclick="dashSetToggle(' + idx + ')" style="flex:1;padding:14px;border:2px solid ' + (toggleOn ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (toggleOn ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:12px;font-size:0.95rem;color:' + (toggleOn ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + (toggleOn ? '✅ 已标记' : '点击标记') + '</button>';
-                body += '</div>';
-                if(preset.note) body += '<div style="font-size:0.75rem;color:#999;margin-top:8px;">' + preset.note + '</div>';
-                if(toggleOn && preset.warning) body += '<div style="background:rgba(255,87,34,0.1);color:#d84315;padding:10px;border-radius:8px;font-size:0.8rem;margin-top:10px;">' + preset.warning + '</div>';
-            } else if(preset.type === 'seg'){
-                body += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">';
-                for(var si = 0; si < preset.options.length; si++){
-                    var segSel = (todayVal === preset.options[si]) || (typeof todayVal === 'object' && todayVal.seg === preset.options[si]);
-                    body += '<button data-opt="' + si + '" onclick="dashSetSeg(' + idx + ',' + si + ')" style="padding:10px 16px;border:2px solid ' + (segSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (segSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:20px;font-size:0.85rem;color:' + (segSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + preset.options[si] + '</button>';
-                }
-                body += '</div>';
-                var segNote = (typeof todayVal === 'object' && todayVal.note) ? escapeHtml(todayVal.note) : '';
-                body += '<textarea id="dash-note-input" placeholder="' + (preset.placeholder || '备注') + '" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.85rem;background:rgba(255,255,255,0.6);outline:none;min-height:40px;resize:vertical;">' + segNote + '</textarea>';
-                body += '<div style="display:flex;justify-content:flex-end;margin-top:6px;"><button onclick="dashSaveNote(' + idx + ')" class="sub-goto-btn" style="padding:6px 14px;font-size:0.8rem;">保存备注</button></div>';
-            } else if(preset.type === 'emoji'){
-                var curEmoji = '';
-                if(typeof todayVal === 'object') curEmoji = todayVal.emoji || ''; else curEmoji = todayVal;
-                body += '<div style="display:flex;gap:10px;margin-top:10px;justify-content:center;">';
-                for(var ei = 0; ei < preset.options.length; ei++){
-                    var emoSel = curEmoji === preset.options[ei];
-                    body += '<button data-opt="' + ei + '" onclick="dashSetEmoji(' + idx + ',' + ei + ')" style="width:50px;height:50px;border:2px solid ' + (emoSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (emoSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:50%;font-size:1.5rem;cursor:pointer;">' + preset.options[ei] + '</button>';
-                }
-                body += '</div>';
-                var emoNote = (typeof todayVal === 'object' && todayVal.note) ? escapeHtml(todayVal.note) : '';
-                body += '<textarea id="dash-note-input" placeholder="' + (preset.placeholder || '备注') + '" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.85rem;background:rgba(255,255,255,0.6);outline:none;min-height:40px;resize:vertical;">' + emoNote + '</textarea>';
-                body += '<div style="display:flex;justify-content:flex-end;margin-top:6px;"><button onclick="dashSaveNote(' + idx + ')" class="sub-goto-btn" style="padding:6px 14px;font-size:0.8rem;">保存备注</button></div>';
-            } else if(preset.type === 'tags'){
-                var curTags = typeof todayVal === 'object' && todayVal.tags ? todayVal.tags : [];
-                body += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">';
-                for(var ti = 0; ti < preset.options.length; ti++){
-                    var tagSel = curTags.indexOf(preset.options[ti]) >= 0;
-                    body += '<button data-tag="' + ti + '" onclick="dashToggleTag(' + idx + ',' + ti + ')" style="padding:8px 14px;border:2px solid ' + (tagSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (tagSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:16px;font-size:0.8rem;color:' + (tagSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + preset.options[ti] + '</button>';
-                }
-                body += '</div>';
-                var tagNote = (typeof todayVal === 'object' && todayVal.note) ? escapeHtml(todayVal.note) : '';
-                body += '<textarea id="dash-note-input" placeholder="' + (preset.placeholder || '备注') + '" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.85rem;background:rgba(255,255,255,0.6);outline:none;min-height:40px;resize:vertical;">' + tagNote + '</textarea>';
-                body += '<div style="display:flex;justify-content:flex-end;margin-top:6px;"><button onclick="dashSaveNote(' + idx + ')" class="sub-goto-btn" style="padding:6px 14px;font-size:0.8rem;">保存备注</button></div>';
-            } else if(preset.type === 'number'){
-                var numVal = typeof todayVal === 'object' ? (todayVal.value || '') : (todayVal || '');
-                body += '<div style="display:flex;align-items:center;gap:8px;margin-top:10px;">';
-                body += '<input id="dash-number-input" type="number" step="0.1" value="' + escapeHtml(String(numVal)) + '" placeholder="' + preset.placeholder + '" style="flex:1;padding:10px 14px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:1rem;background:rgba(255,255,255,0.6);outline:none;">';
-                if(preset.unit) body += '<span style="color:#888;font-size:0.9rem;">' + preset.unit + '</span>';
-                body += '<button onclick="dashSaveNumber(' + idx + ')" class="sub-goto-btn" style="padding:8px 16px;">保存</button>';
-                body += '</div>';
-            } else if(preset.type === 'multi'){
-                var multiData = (typeof todayVal === 'object' && !todayVal.emoji && !todayVal.seg && !todayVal.tags) ? todayVal : {};
-                for(var fi = 0; fi < preset.fields.length; fi++){
-                    var field = preset.fields[fi];
-                    body += '<div style="margin-top:10px;"><div style="font-size:0.8rem;color:#888;margin-bottom:4px;">' + (field.label || field.key) + '</div>';
-                    body += '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
-                    for(var foi = 0; foi < field.options.length; foi++){
-                        var fieldSel = multiData['f_' + fi] === field.options[foi];
-                        body += '<button data-field="' + fi + '" data-opt="' + foi + '" onclick="dashSetMulti(' + idx + ',' + fi + ',' + foi + ')" style="padding:8px 14px;border:2px solid ' + (fieldSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (fieldSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:16px;font-size:0.8rem;color:' + (fieldSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + field.options[foi] + '</button>';
-                    }
-                    body += '</div></div>';
-                }
-                body += '<textarea id="dash-note-input" placeholder="' + (preset.placeholder || '备注') + '" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.85rem;background:rgba(255,255,255,0.6);outline:none;min-height:40px;resize:vertical;">' + (multiData.note ? escapeHtml(multiData.note) : '') + '</textarea>';
-                body += '<div style="display:flex;justify-content:flex-end;margin-top:6px;"><button onclick="dashSaveNote(' + idx + ')" class="sub-goto-btn" style="padding:6px 14px;font-size:0.8rem;">保存备注</button></div>';
-            } else if(preset.type === 'textarea'){
-                body += '<textarea id="dash-textarea-input" placeholder="' + preset.placeholder + '" style="width:100%;margin-top:10px;padding:12px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.9rem;background:rgba(255,255,255,0.6);outline:none;min-height:100px;resize:vertical;">' + escapeHtml(typeof todayVal === 'string' ? todayVal : ((typeof todayVal === 'object' && todayVal.text) || '')) + '</textarea>';
-                body += '<div style="display:flex;justify-content:flex-end;margin-top:6px;"><button onclick="dashSaveTextarea(' + idx + ')" class="sub-goto-btn" style="padding:8px 18px;">保存</button></div>';
-            } else {
-                body += '<div style="display:flex;gap:8px;margin-top:10px;"><input id="dash-text-input" value="' + escapeHtml(typeof todayVal === 'string' ? todayVal : '') + '" placeholder="输入内容" style="flex:1;padding:10px 14px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.9rem;background:rgba(255,255,255,0.6);outline:none;" onkeydown="if(event.key===\'Enter\'){dashSaveText(' + idx + ');}"><button onclick="dashSaveText(' + idx + ')" class="sub-goto-btn" style="padding:8px 16px;">保存</button></div>';
-            }
+            body += '<div style="display:flex;gap:8px;margin-top:6px;"><input id="dash-track-input" value="' + escapeHtml(todayVal) + '" placeholder="输入今天的' + item.label + '" style="flex:1;padding:8px 12px;border:1px solid var(--theme-tint-m);border-radius:10px;font-size:0.9rem;background:rgba(255,255,255,0.6);outline:none;" onkeydown="if(event.key===\'Enter\'){saveDashTrackLog(' + idx + ');}"><button onclick="saveDashTrackLog(' + idx + ')" class="sub-goto-btn" style="padding:8px 14px;">保存</button></div>';
             body += '</div>';
-            body += '<div style="margin-top:16px;border-top:1px dashed var(--theme-tint-m);padding-top:12px;">';
-            body += '<div style="font-size:0.8rem;color:#888;margin-bottom:8px;">📅 最近7天记录</div>';
-            body += '<div id="_dash_history_' + label + '" style="background:rgba(255,255,255,0.5);border-radius:8px;padding:4px 0;"></div>';
-            body += '<div style="display:flex;gap:8px;margin-top:10px;">';
-            body += '<button onclick="_dashRenderHistory(\'' + label + '\', 7)" style="flex:1;padding:8px;background:rgba(255,255,255,0.6);border:1px solid var(--theme-tint-m);border-radius:8px;font-size:0.8rem;cursor:pointer;">刷新历史</button>';
-            body += '<button onclick="dashClearCustom(' + idx + ')" style="flex:1;padding:8px;background:rgba(255,107,129,0.15);border:1px solid #ff6b81;border-radius:8px;font-size:0.8rem;color:#ff6b81;cursor:pointer;">清除今日</button>';
-            body += '</div></div>';
-} else {
+            var dates = Object.keys(logs).filter(function(d){ return logs[d] && logs[d][item.label]; }).sort().reverse();
+            if(dates.length){
+                body += '<div class="sub-info-card" style="margin-top:10px;"><div style="font-size:0.8rem;color:var(--theme-sub);margin-bottom:6px;">📊 历史记录</div>';
+                var showN = Math.min(14, dates.length);
+                for(var di = 0; di < showN; di++){
+                    var d = dates[di];
+                    var v = logs[d][item.label];
+                    body += '<div class="sub-info-row"><span>' + d + '</span><span class="val">' + escapeHtml(String(v)) + '</span><span class="history-del" onclick="event.stopPropagation();deleteDashTrackLog(' + idx + ',\'' + d + '\')">✕</span></div>';
+                }
+                if(dates.length > showN) body += '<div style="text-align:center;color:#999;font-size:0.75rem;padding-top:4px;">仅显示最近 ' + showN + ' 条</div>';
+                body += '</div>';
+            } else {
+                body += '<div style="text-align:center;color:#bbb;font-size:0.8rem;padding:12px;">还没有历史记录</div>';
+            }
+        } else {
             title = '未知';
             body = '<div style="text-align:center;color:#bbb;padding:20px;">数据不存在</div>';
         }
@@ -7010,131 +6567,17 @@ window.deletePeriodRecord = function(startDate){
     }
 };
 
-window.INTELLIGENT_PRESETS = {
-    '紧急避孕药': {
-        type: 'toggle',
-        note: '今天吃了紧急避孕药？标记后预测会暂时锁定',
-        warning: '紧急避孕药可能导致周期紊乱 5-10 天，预测仅供参考，2 周内注意观察身体变化'
-    },
-    '睡眠': {
-        type: 'seg',
-        options: ['<6h', '6-8h', '>8h'],
-        placeholder: '补充说明（可选）'
-    },
-    '情绪': {
-        type: 'emoji',
-        options: ['😊', '😐', '😞', '😡', '😰'],
-        placeholder: '补充说明（可选）'
-    },
-    '压力': {
-        type: 'seg',
-        options: ['低', '中', '高'],
-        placeholder: '什么事让你有压力？（可选）'
-    },
-    '症状': {
-        type: 'tags',
-        options: ['感冒', '发烧', '腹泻', '头痛', '过敏', '咳嗽', '其他'],
-        placeholder: '补充说明（可选）'
-    },
-    '体温': {
-        type: 'number',
-        unit: '℃',
-        placeholder: '基础体温'
-    },
-    '亲密': {
-        type: 'multi',
-        fields: [
-            {key: '发生', options: ['有', '无']},
-            {key: '保护措施', options: ['有保护', '无保护']},
-            {key: '高潮', options: ['有', '无']}
-        ],
-        placeholder: '补充说明（可选）'
-    },
-    '体重': {
-        type: 'number',
-        unit: 'kg',
-        placeholder: '今日体重'
-    },
-    '咖啡因': {
-        type: 'seg',
-        options: ['无', '1杯', '2杯', '3杯+'],
-        placeholder: '备注（可选）'
-    },
-    '酒精': {
-        type: 'seg',
-        options: ['无', '少量', '中量', '大量'],
-        placeholder: '备注（可选）'
-    },
-    '饮食': {
-        type: 'seg',
-        options: ['正常', '节食', '暴饮暴食', '漏餐'],
-        placeholder: '备注（可选）'
-    },
-    '运动': {
-        type: 'seg',
-        options: ['无', '轻', '中', '重'],
-        placeholder: '时长（可选，如45min）'
-    },
-    '痛经程度': {
-        type: 'multi',
-        title: '经期追踪',
-        emoji: '🩸',
-        fields: [
-            {key: 'pain', label: '痛经程度', type: 'seg', options: ['无痛', '轻', '中', '重', '剧痛'], labels: ['无痛', '轻', '中', '重', '剧痛']},
-            {key: 'flow', label: '流血量', type: 'seg', options: ['🩸', '🩸🩸', '🩸🩸🩸', '🩸🩸🩸🩸'], labels: ['少量', '正常', '较多', '大量']},
-            {key: 'color', label: '血色', type: 'seg', options: ['鲜红', '暗红有血块', '淡红', '棕褐色'], labels: ['鲜红', '暗红有血块', '淡红', '棕褐色']}
-        ],
-        factor: 0.08
-    },
-    '疫苗/手术': {
-        type: 'text',
-        placeholder: '简述如：HPV疫苗第二针'
-    },
-    '其他用药': {
-        type: 'text',
-        placeholder: '简述如：阿莫西林 0.5g'
-    },
-    '睡眠质量': {
-        type: 'seg',
-        options: ['很好', '好', '一般', '差'],
-        placeholder: '怎么差的？（可选）'
-    },
-    '今日食欲': {
-        type: 'seg',
-        options: ['想吃', '正常', '吃不下'],
-        placeholder: '备注（可选）'
-    },
-    '排卵日标记': {
-        type: 'toggle',
-        note: '今天测到排卵了？标记后预测更准'
-    },
-    '自由备注': {
-        type: 'textarea',
-        placeholder: '今天想记点什么都可以'
-    }
-};
 window.openAddPanel = function(){
     var list = $('add-panel-list');
     var presets = [
-        {emoji: '🚨', label: '紧急避孕药'},
+        {emoji: '💊', label: '用药'},
+        {emoji: '🤒', label: '症状'},
         {emoji: '😴', label: '睡眠'},
         {emoji: '😤', label: '情绪'},
-        {emoji: '😰', label: '压力'},
-        {emoji: '🤒', label: '症状'},
+        {emoji: '📝', label: '备注'},
         {emoji: '🔥', label: '体温'},
         {emoji: '💑', label: '亲密'},
-        {emoji: '⚖️', label: '体重'},
-        {emoji: '☕', label: '咖啡因'},
-        {emoji: '🍷', label: '酒精'},
-        {emoji: '🥗', label: '饮食'},
-        {emoji: '🏃', label: '运动'},
-        {emoji: '🩸', label: '痛经程度'},
-        
-        
-        {emoji: '✈️', label: '时差'},
-        {emoji: '💉', label: '疫苗/手术'},
-        {emoji: '💊', label: '其他用药'},
-        {emoji: '📝', label: '自由备注'}
+        {emoji: '🏃', label: '运动'}
     ];
     var html = '';
     for(var i = 0; i < presets.length; i++){
@@ -7189,356 +6632,6 @@ window.deleteDashboardItem = function(idx){
     renderDashboard(lastPeriod, settings, nextPeriod, {day:0,phase:'none'});
 };
 
-
-window._dashGetLogObj = function(idx){
-    var customItems = DATA.dashboardItems || [];
-    var item = customItems[idx];
-    if(!item) return null;
-    var label = item.label;
-    var today = new Date();
-    var todayStr = today.getFullYear() + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
-    if(!DATA.dashboardLogs) DATA.dashboardLogs = {};
-    if(!DATA.dashboardLogs[todayStr]) DATA.dashboardLogs[todayStr] = {};
-    return { item: item, label: label, todayStr: todayStr, log: DATA.dashboardLogs[todayStr] };
-};
-
-window._dashGetDisplayValue = function(label, raw){
-    var preset = INTELLIGENT_PRESETS[label] || {};
-    if(raw === undefined || raw === null || raw === '') return '';
-    if(typeof raw === 'string') return raw;
-    if(typeof raw !== 'object') return String(raw);
-    if(preset.type === 'seg') return raw.seg || '';
-    if(preset.type === 'emoji') return raw.emoji || '';
-    if(preset.type === 'number') return (raw.value || '') + (preset.unit || '');
-    if(preset.type === 'tags') return (raw.tags || []).join(' ');
-    if(preset.type === 'multi'){
-        var ordered = [];
-        for(var fi = 0; fi < (preset.fields || []).length; fi++){
-            var fk = 'f_' + fi;
-            if(raw[fk]) ordered.push(raw[fk]);
-        }
-        if(ordered.length) return ordered.join(' ');
-        var parts = [];
-        for(var k in raw){ if(k !== 'date' && raw[k]) parts.push(raw[k]); }
-        return parts.join(' ');
-    }
-    return raw.seg || raw.emoji || raw.value || raw.text || '';
-};
-window._dashAfterSave = function(label){
-    saveData(); DATA._settingsDirty = true;
-    if(cloudSpace && !cloudSyncLock){ try { cloudSyncNow(); } catch(e){} }
-    var lastPeriod = getLastPeriod(); var settings = getEffectiveSettings();
-    var nextPeriod = lastPeriod ? getNextPeriod(lastPeriod, settings) : null;
-    renderDashboard(lastPeriod, settings, nextPeriod, {day:0,phase:'none'});
-    if(label && typeof _dashRenderHistory === 'function'){ _dashRenderHistory(label, 7); }
-};
-window.dashSetToggle = function(idx){
-    var g = window._dashGetLogObj(idx); if(!g) return;
-    var cur = g.log[g.label];
-    var wasOn = (cur === true || (typeof cur === 'object' && cur.on));
-    var on = !wasOn;
-    if(on){ g.log[g.label] = { on: true, date: g.todayStr }; }
-    else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
-    window._dashAfterSave(g.label);
-    var panelBody = document.getElementById('sub-panel-body');
-    if(panelBody){
-        var toggleBtn = panelBody.querySelector('button[data-toggle]');
-        if(toggleBtn){
-            toggleBtn.style.borderColor = on ? '#ff6b81' : 'var(--theme-tint-m)';
-            toggleBtn.style.background = on ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)';
-            toggleBtn.style.color = on ? '#ff6b81' : 'inherit';
-            toggleBtn.style.fontWeight = on ? 'bold' : 'normal';
-        }
-    }
-    _dashShowToast(on ? '✅ 已开启' : '❌ 已关闭');
-};
-window.dashSetSeg = function(idx, optIdx){
-    var g = window._dashGetLogObj(idx); if(!g) return;
-    var preset = INTELLIGENT_PRESETS[g.label] || {};
-    var opt = (preset.options || [])[optIdx]; if(!opt) return;
-    var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
-    var isToggle = existing.seg === opt;
-    if(isToggle){
-        delete existing.seg;
-        if(Object.keys(existing).filter(function(k){return k!=='date'}).length === 0){
-            delete g.log[g.label];
-            if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
-        } else {
-            existing.date = g.todayStr;
-            g.log[g.label] = existing;
-        }
-    } else {
-        existing.seg = opt; existing.date = g.todayStr;
-        g.log[g.label] = existing;
-    }
-    window._dashAfterSave(g.label);
-    var panelBody = document.getElementById('sub-panel-body');
-    if(panelBody){
-        var btns = panelBody.querySelectorAll('button[data-opt]');
-        var hasSeg = typeof g.log[g.label] === 'object' && g.log[g.label].seg;
-        btns.forEach(function(btn){
-            var oi2 = parseInt(btn.dataset.opt);
-            var isSel = hasSeg && (preset.options || [])[oi2] === g.log[g.label].seg;
-            btn.style.borderColor = isSel ? '#ff6b81' : 'var(--theme-tint-m)';
-            btn.style.background = isSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)';
-            btn.style.color = isSel ? '#ff6b81' : 'inherit';
-            btn.style.fontWeight = isSel ? 'bold' : 'normal';
-        });
-    }
-    _dashShowToast(isToggle ? '❌ 已取消' : '✅ 记录成功');
-};
-window.dashSaveNote = function(idx){
-    var input = document.getElementById('dash-note-input');
-    var g = window._dashGetLogObj(idx); if(!g || !input) return;
-    var noteVal = input.value.trim();
-    var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
-    existing.note = noteVal; existing.date = g.todayStr;
-    g.log[g.label] = existing;
-    _dashAfterSave(g.label); _dashShowToast('✅ 已保存');
-};
-window.dashSetEmoji = function(idx, optIdx){
-    var g = window._dashGetLogObj(idx); if(!g) return;
-    var preset = INTELLIGENT_PRESETS[g.label] || {};
-    var opt = (preset.options || [])[optIdx]; if(!opt) return;
-    var cur = g.log[g.label];
-    var curEmoji = typeof cur === 'object' ? (cur.emoji || '') : (cur || '');
-    var existing = typeof cur === 'object' ? cur : {};
-    var isToggle = curEmoji === opt;
-    if(isToggle){
-        delete existing.emoji;
-        if(Object.keys(existing).filter(function(k){return k!=='date'}).length === 0){
-            delete g.log[g.label];
-            if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
-        } else {
-            existing.date = g.todayStr;
-            g.log[g.label] = existing;
-        }
-    } else {
-        existing.emoji = opt; existing.date = g.todayStr;
-        g.log[g.label] = existing;
-    }
-    window._dashAfterSave(g.label);
-    var panelBody = document.getElementById('sub-panel-body');
-    if(panelBody){
-        var btns = panelBody.querySelectorAll('button[data-opt]');
-        var hasEm = typeof g.log[g.label] === 'object' && g.log[g.label].emoji;
-        btns.forEach(function(btn){
-            var oi2 = parseInt(btn.dataset.opt);
-            var isSel = hasEm && (preset.options || [])[oi2] === g.log[g.label].emoji;
-            btn.style.borderColor = isSel ? '#ff6b81' : 'var(--theme-tint-m)';
-            btn.style.background = isSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)';
-            btn.style.transform = isSel ? 'scale(1.1)' : 'scale(1)';
-        });
-    }
-    _dashShowToast(isToggle ? '❌ 已取消' : '✅ 记录成功');
-};
-window.dashToggleTag = function(idx, optIdx){
-    var g = window._dashGetLogObj(idx); if(!g) return;
-    var preset = INTELLIGENT_PRESETS[g.label] || {};
-    var opt = (preset.options || [])[optIdx]; if(!opt) return;
-    var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : { tags: [] };
-    if(!existing.tags) existing.tags = [];
-    var wasSelected = existing.tags.indexOf(opt) >= 0;
-    if(wasSelected){ existing.tags.splice(existing.tags.indexOf(opt), 1); }
-    else { existing.tags.push(opt); }
-    existing.date = g.todayStr;
-    g.log[g.label] = existing;
-    window._dashAfterSave(g.label);
-    var panelBody = document.getElementById('sub-panel-body');
-    if(panelBody){
-        var tagBtns = panelBody.querySelectorAll('button[data-tag]');
-        tagBtns.forEach(function(btn){
-            var ti2 = parseInt(btn.dataset.tag);
-            var opt2 = (preset.options || [])[ti2];
-            var isSel = existing.tags.indexOf(opt2) >= 0;
-            btn.style.borderColor = isSel ? '#ff6b81' : 'var(--theme-tint-m)';
-            btn.style.background = isSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)';
-            btn.style.color = isSel ? '#ff6b81' : 'inherit';
-            btn.style.fontWeight = isSel ? 'bold' : 'normal';
-        });
-    }
-    _dashShowToast(wasSelected ? '❌ 已移除' : '✅ 已添加');
-};
-window.dashSaveNumber = function(idx){
-    var input = document.getElementById('dash-number-input');
-    var g = window._dashGetLogObj(idx); if(!g || !input) return;
-    var val = input.value.trim();
-    if(val){ g.log[g.label] = { value: val, date: g.todayStr }; }
-    else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
-    window._dashAfterSave(g.label);
-    _dashShowToast(val ? '✅ 已保存' : '❌ 已清除');
-};
-window.dashSetMulti = function(idx, fieldIdx, optIdx){
-
-    var g = window._dashGetLogObj(idx); if(!g) return;
-
-    var preset = INTELLIGENT_PRESETS[g.label] || {};
-
-    var field = (preset.fields || [])[fieldIdx]; if(!field) return;
-
-    var opt = field.options ? field.options[optIdx] : null; if(!opt) return;
-
-    var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
-
-    var fkey = 'f_' + fieldIdx;
-    var isToggleMulti = existing[fkey] === opt;
-
-    if(isToggleMulti){
-
-        delete existing[fkey];
-
-        if(Object.keys(existing).filter(function(k){return k!=='date'}).length === 0){
-
-            delete g.log[g.label];
-
-            if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
-
-        } else {
-
-            existing.date = g.todayStr;
-
-            g.log[g.label] = existing;
-
-        }
-
-    } else {
-
-        existing[fkey] = opt; existing.date = g.todayStr;
-
-        g.log[g.label] = existing;
-
-    }
-
-        window._dashAfterSave(g.label);
-    var panelBody = document.getElementById('sub-panel-body');
-    if(panelBody){
-        var btns = panelBody.querySelectorAll('button[data-field][data-opt]');
-        var multiData2 = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
-        btns.forEach(function(btn){
-            var fi2 = parseInt(btn.dataset.field);
-            var oi2 = parseInt(btn.dataset.opt);
-            var opt2 = (preset.fields || [])[fi2] && (preset.fields[fi2].options || [])[oi2];
-            var isSel = multiData2['f_' + fi2] === opt2;
-            btn.style.borderColor = isSel ? '#ff6b81' : 'var(--theme-tint-m)';
-            btn.style.background = isSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)';
-            btn.style.color = isSel ? '#ff6b81' : 'var(--theme-text)';
-            btn.style.fontWeight = isSel ? 'bold' : 'normal';
-        });
-    }
-    _dashShowToast(isToggleMulti ? '❌ 已取消' : '✅ 记录成功');
-};
-window.dashSaveTextarea = function(idx){
-    var input = document.getElementById('dash-textarea-input');
-    var g = window._dashGetLogObj(idx); if(!g || !input) return;
-    var val = input.value.trim();
-    if(val){ g.log[g.label] = { text: val, date: g.todayStr }; }
-    else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
-    window._dashAfterSave(g.label);
-    _dashShowToast(val ? '✅ 已保存' : '❌ 已清除');
-};
-window.dashSaveText = function(idx){
-    var input = document.getElementById('dash-text-input');
-    var g = window._dashGetLogObj(idx); if(!g || !input) return;
-    var val = input.value.trim();
-    if(val){ g.log[g.label] = val; }
-    else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
-    window._dashAfterSave(g.label);
-    _dashShowToast(val ? '✅ 已保存' : '❌ 已清除');
-};
-
-window._dashShowToast = function(msg){
-
-    var existing = document.getElementById('_dash_toast');
-
-    if(existing) existing.remove();
-
-    var toast = document.createElement('div');
-
-    toast.id = '_dash_toast';
-
-    toast.textContent = msg;
-
-    toast.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,0.75);color:#fff;padding:10px 20px;border-radius:8px;z-index:10000;font-size:14px;pointer-events:none;transition:opacity 0.3s;opacity:1;';
-
-    document.body.appendChild(toast);
-
-    setTimeout(function(){ toast.style.opacity = '0'; }, 1200);
-
-    setTimeout(function(){ if(toast.parentNode) toast.remove(); }, 1600);
-
-};
-
-
-
-window.dashClearCustom = function(idx){
-
-    if(!confirm('确定清除今天这项的记录吗？')) return;
-
-    var g = window._dashGetLogObj(idx); if(!g) return;
-
-    delete g.log[g.label];
-
-    if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
-
-    window._dashAfterSave(g.label);
-
-    window._dashShowToast('🗑️ 今日记录已清除');
-
-
-
-};
-
-
-
-window._dashRenderHistory = function(label, days){
-    var container = document.getElementById('_dash_history_' + label);
-    if(!container) return;
-    if(!DATA.dashboardLogs){ container.innerHTML = ''; return; }
-    var preset = INTELLIGENT_PRESETS[label] || {};
-    var rows = [];
-    for(var d = 0; d < days; d++){
-        var date = new Date();
-        date.setDate(date.getDate() - d);
-        var ds = date.getFullYear() + '-' + pad(date.getMonth()+1) + '-' + pad(date.getDate());
-        var log = (DATA.dashboardLogs[ds] || {})[label];
-        var display = '';
-        if(typeof log === 'string'){
-            display = log;
-        } else if(log && typeof log === 'object'){
-            var parts = [];
-            if(preset.type === 'multi' && preset.fields){
-                for(var fi = 0; fi < preset.fields.length; fi++){
-                    var fk = 'f_' + fi;
-                    if(log[fk]){
-                        var f = preset.fields[fi];
-                        var lbl = log[fk];
-                        if(f.labels && f.options){
-                            var oi = f.options.indexOf(log[fk]);
-                            if(oi >= 0 && f.labels[oi]) lbl = f.labels[oi];
-                        }
-                        parts.push((f.label || f.key) + ': ' + lbl);
-                    }
-                }
-            } else {
-                if(log.seg) parts.push(log.seg);
-                if(log.emoji) parts.push(log.emoji);
-                if(log.value !== undefined) parts.push(log.value + (preset.unit || ''));
-                if(log.tags) parts.push(log.tags.join(','));
-                if(log.text) parts.push(log.text);
-                for(var k in log){
-                    if(k === 'date' || k === 'seg' || k === 'emoji' || k === 'value' || k === 'tags' || k === 'text' || k === 'note') continue;
-                    if(typeof log[k] !== 'object') parts.push(log[k]);
-                }
-            }
-            display = parts.join(' | ') || '(无记录)';
-        } else {
-            display = '(无记录)';
-        }
-        var dateLabel = d === 0 ? '今天' : (d === 1 ? '昨天' : ds.substring(5));
-        rows.push('<div style="display:flex;justify-content:space-between;padding:4px 8px;font-size:12px;"><span style="color:#888;">' + dateLabel + '</span><span>' + display + '</span></div>');
-    }
-    container.innerHTML = rows.join('');
-};
 window.saveDashTrackLog = function(idx){
     var input = $('dash-track-input');
     if(!input) return;
