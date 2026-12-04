@@ -6756,7 +6756,7 @@ window.openSubPanel = function(id){
                     body += '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
                     for(var foi = 0; foi < field.options.length; foi++){
                         var fieldSel = multiData['f_' + fi] === field.options[foi];
-                        body += '<button onclick="dashSetMulti(' + idx + ',' + fi + ',' + foi + ')" style="padding:8px 14px;border:2px solid ' + (fieldSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (fieldSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:16px;font-size:0.8rem;color:' + (fieldSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + field.options[foi] + '</button>';
+                        body += '<button data-field="' + fi + '" data-opt="' + foi + '" onclick="dashSetMulti(' + idx + ',' + fi + ',' + foi + ')" style="padding:8px 14px;border:2px solid ' + (fieldSel ? '#ff6b81' : 'var(--theme-tint-m)') + ';background:' + (fieldSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)') + ';border-radius:16px;font-size:0.8rem;color:' + (fieldSel ? '#ff6b81' : 'inherit') + ';cursor:pointer;">' + field.options[foi] + '</button>';
                     }
                     body += '</div></div>';
                 }
@@ -7040,7 +7040,7 @@ window.dashSetToggle = function(idx){
     var on = !(cur === true || (typeof cur === 'object' && cur.on));
     if(on){ g.log[g.label] = { on: true, date: g.todayStr }; }
     else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
+    window._dashAfterSave(); _dashShowToast('✅ 已保存'); openSubPanel('custom_' + idx);
 };
 window.dashSetSeg = function(idx, optIdx){
 
@@ -7078,7 +7078,7 @@ window.dashSetSeg = function(idx, optIdx){
 
     }
 
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
+    window._dashAfterSave(); _dashShowToast('✅ 已保存'); openSubPanel('custom_' + idx);
 
 };
 window.dashSaveNote = function(idx){
@@ -7088,7 +7088,7 @@ window.dashSaveNote = function(idx){
     var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
     existing.note = noteVal; existing.date = g.todayStr;
     g.log[g.label] = existing;
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
+    _dashAfterSave(); _dashShowToast('✅ 已保存');
 };
 window.dashSetEmoji = function(idx, optIdx){
 
@@ -7130,7 +7130,7 @@ window.dashSetEmoji = function(idx, optIdx){
 
     }
 
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
+    window._dashAfterSave(); _dashShowToast('✅ 已保存'); openSubPanel('custom_' + idx);
 
 };
 window.dashToggleTag = function(idx, optIdx){
@@ -7143,7 +7143,7 @@ window.dashToggleTag = function(idx, optIdx){
     if(pos >= 0) existing.tags.splice(pos, 1); else existing.tags.push(opt);
     existing.date = g.todayStr;
     g.log[g.label] = existing;
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
+    window._dashAfterSave(); _dashShowToast('✅ 已保存'); openSubPanel('custom_' + idx);
 };
 window.dashSaveNumber = function(idx){
 
@@ -7165,7 +7165,7 @@ window.dashSaveNumber = function(idx){
 
     }
 
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
+    window._dashAfterSave(); _dashShowToast('✅ 已保存'); openSubPanel('custom_' + idx);
 
 };
 window.dashSetMulti = function(idx, fieldIdx, optIdx){
@@ -7208,7 +7208,23 @@ window.dashSetMulti = function(idx, fieldIdx, optIdx){
 
     }
 
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
+    window._dashAfterSave();
+    var panelBody = document.getElementById('custom_sub_panel_body');
+    if(panelBody){
+        var btns = panelBody.querySelectorAll('button[data-field][data-opt]');
+        var multiData2 = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
+        btns.forEach(function(btn){
+            var fi2 = parseInt(btn.dataset.field);
+            var oi2 = parseInt(btn.dataset.opt);
+            var opt2 = (preset.fields || [])[fi2] && (preset.fields[fi2].options || [])[oi2];
+            var isSel = multiData2['f_' + fi2] === opt2;
+            btn.style.borderColor = isSel ? '#ff6b81' : 'var(--theme-tint-m)';
+            btn.style.background = isSel ? 'rgba(255,107,129,0.15)' : 'rgba(255,255,255,0.6)';
+            btn.style.color = isSel ? '#ff6b81' : 'var(--theme-text)';
+            btn.style.fontWeight = isSel ? 'bold' : 'normal';
+        });
+    }
+    _dashShowToast('✅ 已保存');
 
 };
 window.dashSaveTextarea = function(idx){
@@ -7217,7 +7233,7 @@ window.dashSaveTextarea = function(idx){
     var val = input.value.trim();
     if(val){ g.log[g.label] = { text: val, date: g.todayStr }; }
     else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
+    window._dashAfterSave(); _dashShowToast('✅ 已保存'); openSubPanel('custom_' + idx);
 };
 window.dashSaveText = function(idx){
     var input = document.getElementById('dash-text-input');
@@ -7225,7 +7241,7 @@ window.dashSaveText = function(idx){
     var val = input.value.trim();
     if(val){ g.log[g.label] = val; }
     else { delete g.log[g.label]; if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr]; }
-    window._dashAfterSave(); openSubPanel('custom_' + idx);
+    window._dashAfterSave(); _dashShowToast('✅ 已保存'); openSubPanel('custom_' + idx);
 };
 
 window._dashShowToast = function(msg){
