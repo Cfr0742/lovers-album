@@ -6573,7 +6573,8 @@ window.renderDashboard = function(lastPeriod, settings, nextPeriod, phaseData){
     var customItems = DATA.dashboardItems || [];
     for(var i = 0; i < customItems.length; i++){
         var item = customItems[i];
-        var _t = new Date(); var _ts = _t.getFullYear()+'-'+pad(_t.getMonth()+1)+'-'+pad(_t.getDate()); var _todayVal = (DATA.dashboardLogs && DATA.dashboardLogs[_ts] && DATA.dashboardLogs[_ts][item.label]) || item.val || '';
+        var _t = new Date(); var _ts = _t.getFullYear()+'-'+pad(_t.getMonth()+1)+'-'+pad(_t.getDate()); var _todayRaw = (DATA.dashboardLogs && DATA.dashboardLogs[_ts] && DATA.dashboardLogs[_ts][item.label]) || item.val || ''; var _todayVal = window._dashGetDisplayValue(item.label, _todayRaw);
+        var _todayVal = window._dashGetDisplayValue(item.label, _todayRaw);
         html += '<div class="dash-circle dash-custom" data-custom-idx="' + i + '" onclick="openSubPanel(\'custom_' + i + '\')" ontouchstart="dashTouchStart(event,' + i + ')" ontouchend="dashTouchEnd(event)" oncontextmenu="event.preventDefault();deleteDashboardItem(' + i + ');return false;"><span class="emoji">' + item.emoji + '</span><span class="num">' + (_todayVal || '') + '</span><span class="lbl">' + item.label + '</span></div>';
     }
     container.innerHTML = html;
@@ -7001,6 +7002,23 @@ window._dashGetLogObj = function(idx){
     if(!DATA.dashboardLogs) DATA.dashboardLogs = {};
     if(!DATA.dashboardLogs[todayStr]) DATA.dashboardLogs[todayStr] = {};
     return { item: item, label: label, todayStr: todayStr, log: DATA.dashboardLogs[todayStr] };
+};
+
+window._dashGetDisplayValue = function(label, raw){
+    var preset = INTELLIGENT_PRESETS[label] || {};
+    if(raw === undefined || raw === null || raw === '') return '';
+    if(typeof raw === 'string') return raw;
+    if(typeof raw !== 'object') return String(raw);
+    if(preset.type === 'seg') return raw.seg || '';
+    if(preset.type === 'emoji') return raw.emoji || '';
+    if(preset.type === 'number') return (raw.value || '') + (preset.unit || '');
+    if(preset.type === 'tags') return (raw.tags || []).join(' ');
+    if(preset.type === 'multi'){
+        var parts = [];
+        for(var k in raw){ if(k !== 'date' && raw[k]) parts.push(raw[k]); }
+        return parts.join(' ');
+    }
+    return raw.seg || raw.emoji || raw.value || raw.text || '';
 };
 window._dashAfterSave = function(){
     saveData(); DATA._settingsDirty = true;
