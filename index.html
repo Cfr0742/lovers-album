@@ -7273,103 +7273,53 @@ window.dashClearCustom = function(idx){
 
 
 window._dashRenderHistory = function(label, days){
-
     var container = document.getElementById('_dash_history_' + label);
-
     if(!container) return;
-
     if(!DATA.dashboardLogs){ container.innerHTML = ''; return; }
-
     var preset = INTELLIGENT_PRESETS[label] || {};
-
-    var optMap = {};
-
-    (preset.options || []).forEach(function(o){ optMap[o.key] = o; });
-
-    var fieldOptMaps = {};
-
-    (preset.fields || []).forEach(function(f){
-
-        fieldOptMaps[f.key] = {};
-
-        (f.options || []).forEach(function(o){ fieldOptMaps[f.key][o.key] = o; });
-
-    });
-
-    var emojiMap = {};
-
-    (preset.emoji || []).forEach(function(o){ emojiMap[o.key] = o; });
-
     var rows = [];
-
     for(var d = 0; d < days; d++){
-
         var date = new Date();
-
         date.setDate(date.getDate() - d);
-
         var ds = date.getFullYear() + '-' + pad(date.getMonth()+1) + '-' + pad(date.getDate());
-
         var log = (DATA.dashboardLogs[ds] || {})[label];
-
         var display = '';
-
         if(typeof log === 'string'){
-
-            var m1 = emojiMap[log] || optMap[log];
-
-            display = m1 ? (m1.emoji + m1.label) : log;
-
+            display = log;
         } else if(log && typeof log === 'object'){
-
             var parts = [];
-
-            if(log.seg){ var s = optMap[log.seg]; if(s) parts.push(s.emoji + s.label); }
-
-            if(log.emoji){ var e = emojiMap[log.emoji]; if(e) parts.push(e.emoji + e.label); else parts.push(log.emoji); }
-
-            if(log.value !== undefined){ parts.push('📏' + log.value + (preset.unit || '')); }
-
-            for(var fk in log){
-
-                if(fk === 'date') continue;
-
-                if(fk === 'seg' || fk === 'emoji' || fk === 'value') continue;
-
-                var v = log[fk];
-
-                var fm = fieldOptMaps[v];
-
-                if(fm){
-
-                    var fe = fm[v];
-
-                    if(fe) parts.push(fe.emoji + fe.label);
-
+            if(preset.type === 'multi' && preset.fields){
+                for(var fi = 0; fi < preset.fields.length; fi++){
+                    var fk = 'f_' + fi;
+                    if(log[fk]){
+                        var f = preset.fields[fi];
+                        var lbl = log[fk];
+                        if(f.labels && f.options){
+                            var oi = f.options.indexOf(log[fk]);
+                            if(oi >= 0 && f.labels[oi]) lbl = f.labels[oi];
+                        }
+                        parts.push((f.label || f.key) + ': ' + lbl);
+                    }
                 }
-
+            } else {
+                if(log.seg) parts.push(log.seg);
+                if(log.emoji) parts.push(log.emoji);
+                if(log.value !== undefined) parts.push(log.value + (preset.unit || ''));
+                if(log.tags) parts.push(log.tags.join(','));
+                if(log.text) parts.push(log.text);
+                for(var k in log){
+                    if(k === 'date' || k === 'seg' || k === 'emoji' || k === 'value' || k === 'tags' || k === 'text' || k === 'note') continue;
+                    if(typeof log[k] !== 'object') parts.push(log[k]);
+                }
             }
-
-            display = parts.join(' ') || '(无记录)';
-
+            display = parts.join(' | ') || '(无记录)';
         } else {
-
             display = '(无记录)';
-
         }
-
         var dateLabel = d === 0 ? '今天' : (d === 1 ? '昨天' : ds.substring(5));
-
-        rows.push('<div style="display:flex;justify-content:space-between;padding:4px 8px;font-size:12px;">' +
-
-            '<span style="color:#888;">' + dateLabel + '</span>' +
-
-            '<span>' + display + '</span></div>');
-
+        rows.push('<div style="display:flex;justify-content:space-between;padding:4px 8px;font-size:12px;"><span style="color:#888;">' + dateLabel + '</span><span>' + display + '</span></div>');
     }
-
     container.innerHTML = rows.join('');
-
 };
 window.saveDashTrackLog = function(idx){
     var input = $('dash-track-input');
