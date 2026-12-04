@@ -3021,7 +3021,17 @@ function cloudSyncNow(){
                 if(cloudSettings.periodAutoDuration != null){ DATA.periodAutoDuration = cloudSettings.periodAutoDuration; }
                 // 仪表盘自定义项
                 try { if(cloudSettings.dashboardItems){ DATA.dashboardItems = cloudSettings.dashboardItems; } } catch(e){}
-                try { if(cloudSettings.dashboardLogs){ DATA.dashboardLogs = cloudSettings.dashboardLogs; } } catch(e){}
+                try { if(cloudSettings.dashboardLogs){
+                    var _cl = cloudSettings.dashboardLogs || {};
+                    var _dl = DATA.dashboardLogs || {};
+                    var _merged = {};
+                    Object.keys(_cl).forEach(function(day){ _merged[day] = Object.assign({}, _cl[day] || {}); });
+                    Object.keys(_dl).forEach(function(day){
+                        if(!_merged[day]) _merged[day] = {};
+                        Object.assign(_merged[day], _dl[day] || {});
+                    });
+                    DATA.dashboardLogs = _merged;
+                } } catch(e){}
                 (DATA.dashboardItems||[]).forEach(function(it){ var _t=new Date(); var _ts=_t.getFullYear()+'-'+pad(_t.getMonth()+1)+'-'+pad(_t.getDate()); try{ it.val = (DATA.dashboardLogs&&DATA.dashboardLogs[_ts]&&DATA.dashboardLogs[_ts][it.label])||it.val||''; }catch(e2){} });
                 try { if(cloudSettings.users){ DATA.users = cloudSettings.users; } } catch(e){}
                 ['--theme-card','--theme-tint-l','--theme-tint-m','--theme-tint-d'].forEach(function(v){
