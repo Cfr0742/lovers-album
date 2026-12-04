@@ -7025,12 +7025,13 @@ window._dashGetDisplayValue = function(label, raw){
     }
     return raw.seg || raw.emoji || raw.value || raw.text || '';
 };
-window._dashAfterSave = function(){
+window._dashAfterSave = function(label){
     saveData(); DATA._settingsDirty = true;
     if(cloudSpace && !cloudSyncLock){ try { cloudSyncNow(); } catch(e){} }
     var lastPeriod = getLastPeriod(); var settings = getEffectiveSettings();
     var nextPeriod = lastPeriod ? getNextPeriod(lastPeriod, settings) : null;
     renderDashboard(lastPeriod, settings, nextPeriod, {day:0,phase:'none'});
+    if(label && typeof _dashRenderHistory === 'function'){ _dashRenderHistory(label, 7); }
 };
 window.dashSetToggle = function(idx){
     var g = window._dashGetLogObj(idx); if(!g) return;
@@ -7059,7 +7060,7 @@ window.dashSetSeg = function(idx, optIdx){
         existing.seg = opt; existing.date = g.todayStr;
         g.log[g.label] = existing;
     }
-    window._dashAfterSave();
+    window._dashAfterSave(g.label);
     var panelBody = document.getElementById('sub-panel-body');
     if(panelBody){
         var btns = panelBody.querySelectorAll('button[data-opt]');
@@ -7082,7 +7083,7 @@ window.dashSaveNote = function(idx){
     var existing = typeof g.log[g.label] === 'object' ? g.log[g.label] : {};
     existing.note = noteVal; existing.date = g.todayStr;
     g.log[g.label] = existing;
-    _dashAfterSave(); _dashShowToast('✅ 已保存');
+    _dashAfterSave(g.label); _dashShowToast('✅ 已保存');
 };
 window.dashSetEmoji = function(idx, optIdx){
     var g = window._dashGetLogObj(idx); if(!g) return;
@@ -7105,7 +7106,7 @@ window.dashSetEmoji = function(idx, optIdx){
         existing.emoji = opt; existing.date = g.todayStr;
         g.log[g.label] = existing;
     }
-    window._dashAfterSave();
+    window._dashAfterSave(g.label);
     var panelBody = document.getElementById('sub-panel-body');
     if(panelBody){
         var btns = panelBody.querySelectorAll('button[data-opt]');
@@ -7195,7 +7196,7 @@ window.dashSetMulti = function(idx, fieldIdx, optIdx){
 
     }
 
-        window._dashAfterSave();
+        window._dashAfterSave(g.label);
     var panelBody = document.getElementById('sub-panel-body');
     var isToggleMulti = existing[fkey] === opt;
     if(panelBody){
@@ -7265,7 +7266,7 @@ window.dashClearCustom = function(idx){
 
     if(!Object.keys(g.log).length) delete DATA.dashboardLogs[g.todayStr];
 
-    window._dashAfterSave();
+    window._dashAfterSave(g.label);
 
     window._dashShowToast('已清除');
 
