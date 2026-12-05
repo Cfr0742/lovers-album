@@ -7082,11 +7082,12 @@ window._dashGetDisplayValue = function(label, raw){
 };
 window._dashAfterSave = function(label){
     saveData(); DATA._settingsDirty = true;
+    if(label && typeof _dashRenderHistory === 'function'){ try { _dashRenderHistory(label, 7); } catch(e){} }
     if(cloudSpace && !cloudSyncLock){ try { cloudSyncNow(); } catch(e){} }
     var lastPeriod = getLastPeriod(); var settings = getEffectiveSettings();
     var nextPeriod = lastPeriod ? getNextPeriod(lastPeriod, settings) : null;
-    renderDashboard(lastPeriod, settings, nextPeriod, {day:0,phase:'none'});
-    if(label && typeof _dashRenderHistory === 'function'){ _dashRenderHistory(label, 7); setTimeout(function(){ _dashRenderHistory(label, 7); }, 150); setTimeout(function(){ _dashRenderHistory(label, 7); }, 500); }
+    try { renderDashboard(lastPeriod, settings, nextPeriod, {day:0,phase:'none'}); } catch(e){}
+    if(label && typeof _dashRenderHistory === 'function'){ try { _dashRenderHistory(label, 7); } catch(e){} setTimeout(function(){ try { _dashRenderHistory(label, 7); } catch(e){} }, 150); setTimeout(function(){ try { _dashRenderHistory(label, 7); } catch(e){} }, 500); setTimeout(function(){ try { _dashRenderHistory(label, 7); } catch(e){} }, 1200); }
 };
 window.dashSetToggle = function(idx){
     var g = window._dashGetLogObj(idx); if(!g) return;
