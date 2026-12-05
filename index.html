@@ -7086,7 +7086,7 @@ window._dashAfterSave = function(label){
     var lastPeriod = getLastPeriod(); var settings = getEffectiveSettings();
     var nextPeriod = lastPeriod ? getNextPeriod(lastPeriod, settings) : null;
     renderDashboard(lastPeriod, settings, nextPeriod, {day:0,phase:'none'});
-    if(label && typeof _dashRenderHistory === 'function'){ _dashRenderHistory(label, 7); }
+    if(label && typeof _dashRenderHistory === 'function'){ _dashRenderHistory(label, 7); setTimeout(function(){ _dashRenderHistory(label, 7); }, 150); setTimeout(function(){ _dashRenderHistory(label, 7); }, 500); }
 };
 window.dashSetToggle = function(idx){
     var g = window._dashGetLogObj(idx); if(!g) return;
@@ -7339,7 +7339,17 @@ window.dashClearCustom = function(idx){
 
 window._dashRenderHistory = function(label, days){
     var container = document.getElementById('_dash_history_' + label);
-    if(!container) return;
+    if(!container){
+        var __pb = document.getElementById('sub-panel-body');
+        if(__pb){
+            var __w = document.createElement('div');
+            __w.style.cssText = 'margin-top:16px;border-top:1px dashed var(--theme-tint-m);padding-top:12px;';
+            __w.innerHTML = '<div style="font-size:0.8rem;color:#888;margin-bottom:8px;">📅 最近' + days + '天记录</div><div id="_dash_history_' + label + '" style="background:rgba(255,255,255,0.5);border-radius:8px;padding:4px 0;"></div>';
+            __pb.appendChild(__w);
+            container = __w.querySelector('#_dash_history_' + label);
+        }
+        if(!container) return;
+    }
     if(!DATA.dashboardLogs){ container.innerHTML = ''; return; }
     var preset = INTELLIGENT_PRESETS[label] || {};
     var rows = [];
