@@ -2945,7 +2945,7 @@ function cloudSyncNow(){
                 delete tombPeriods[p.start];
                 if(tomb.periodRecords) delete tomb.periodRecords[p.start];
             }
-            if(!tombPeriods[p.start] && !periodMap[p.start]){ periodMap[p.start] = p; }
+            if(!tombPeriods[p.start]){ periodMap[p.start] = p; }
         });
         DATA.periodRecords = Object.keys(periodMap).map(function(k){ return periodMap[k]; });
 
