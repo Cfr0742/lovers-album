@@ -7350,7 +7350,10 @@ window._dashRenderHistory = function(label, days){
         var log = (DATA.dashboardLogs[ds] || {})[label];
         var display = '';
         if(log && typeof log === 'object' && (log._cleared || log.on === false)){
-            display = '(已清除)';
+            log = null;
+        }
+        if(!log){
+            display = '(无记录)';
         } else if(typeof log === 'string'){
             display = log;
         } else if(log && typeof log === 'object'){
