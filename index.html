@@ -6790,7 +6790,7 @@ window.openSubPanel = function(id){
         }
     }
     $('sub-panel-title').textContent = title;
-    $('sub-panel-body').innerHTML = body;
+    $('sub-panel-body').innerHTML = body; if(typeof _dashRenderHistory === 'function'){ _dashRenderHistory(label, 7); }
     $('period-sub-panel').style.display = 'block';
     $('period-phase-card').style.display = 'none';
     $('period-progress-bar').style.display = 'none';
