@@ -7349,7 +7349,9 @@ window._dashRenderHistory = function(label, days){
         var ds = date.getFullYear() + '-' + pad(date.getMonth()+1) + '-' + pad(date.getDate());
         var log = (DATA.dashboardLogs[ds] || {})[label];
         var display = '';
-        if(typeof log === 'string'){
+        if(log && typeof log === 'object' && (log._cleared || log.on === false)){
+            display = '(已清除)';
+        } else if(typeof log === 'string'){
             display = log;
         } else if(log && typeof log === 'object'){
             var parts = [];
@@ -7373,7 +7375,7 @@ window._dashRenderHistory = function(label, days){
                 if(log.tags) parts.push(log.tags.join(','));
                 if(log.text) parts.push(log.text);
                 for(var k in log){
-                    if(k === 'date' || k === 'seg' || k === 'emoji' || k === 'value' || k === 'tags' || k === 'text' || k === 'note') continue;
+                    if(k === 'date' || k === 'seg' || k === 'emoji' || k === 'value' || k === 'tags' || k === 'text' || k === 'note' || k === '_cleared' || k === 'on') continue;
                     if(typeof log[k] !== 'object') parts.push(log[k]);
                 }
             }
