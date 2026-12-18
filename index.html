@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -2828,6 +2828,43 @@ function photoToRow(p, coupleId){
 function rowToPhoto(row){
     try { return JSON.parse(row.remark); } catch(e){ return null; }
 }
+function healthLogToRow(logEntry, coupleId){
+    return { couple_id: coupleId, log_date: logEntry.date, category: logEntry.label, value: logEntry.value || {} };
+}
+function rowToHealthLog(row){
+    if(!row || !row.log_date || !row.category) return null;
+    return { id: row.id, date: row.log_date, label: row.category, value: row.value || {} };
+}
+function dashboardLogsToList(dashboardLogs){
+    var list = [];
+    Object.keys(dashboardLogs || {}).forEach(function(date){
+        Object.keys(dashboardLogs[date] || {}).forEach(function(label){
+            var val = dashboardLogs[date][label];
+            if(val && val._cleared) return;
+            list.push({ date: date, label: label, value: val });
+        });
+    });
+    return list;
+}
+function listToDashboardLogs(list){
+    var out = {};
+    (list || []).forEach(function(h){
+        if(!h || !h.date || !h.label) return;
+        if(!out[h.date]) out[h.date] = {};
+        out[h.date][h.label] = h.value || {};
+    });
+    return out;
+}
+function cloudFingerprintHealthLogs(list){
+    var cleaned = (list || []).map(function(h){
+        if(!h) return null;
+        return { date: h.date, label: h.label, value: h.value };
+    }).filter(function(x){ return x; }).sort(function(a, b){
+        if(a.date !== b.date) return String(a.date).localeCompare(String(b.date));
+        return String(a.label).localeCompare(String(b.label));
+    });
+    return JSON.stringify(cleaned);
+}
 // 旧照片地址是 supabase.co 域名（手机被墙），显示时统一重写为反代域名 api.cfrlove.top
 function fixPhotoUrl(url){
     if(!url) return url;
@@ -2858,14 +2895,15 @@ function cloudSyncNow(){
     var coupleId = cloudSpace.couple_id;
     var user = sbUser();
 
-    // 读云端（纪念日 / 留言 / 空间 / 经期记录）
+    // 读云端（纪念日 / 留言 / 空间 / 经期记录 / 健康日志 / 相册）
     Promise.all([
         sb.from('memorials').select('*').eq('couple_id', coupleId),
         sb.from('messages').select('*').eq('couple_id', coupleId),
         sb.from('couples').select('*').eq('id', coupleId).single(),
         sb.from('period_records').select('*').eq('couple_id', coupleId),
         sb.from('dailies').select('*').eq('couple_id', coupleId),
-        sb.from('photos').select('*').eq('couple_id', coupleId)
+        sb.from('photos').select('*').eq('couple_id', coupleId),
+        sb.from('health_logs').select('*').eq('couple_id', coupleId)
     ]).then(function(resArr){
         var memRows = resArr[0].data || [];
         var msgRows = resArr[1].data || [];
@@ -2873,6 +2911,7 @@ function cloudSyncNow(){
         var periodRows = resArr[3].data || [];
         var dailyRows = resArr[4].data || [];
         var photoRows = resArr[5].data || [];
+        var healthRows = (resArr[6] && resArr[6].data) ? resArr[6].data : [];
 
         // 空间已被断开（软删除）：本机自动退出关联
         if(coupleRow && coupleRow.deleted_at){
@@ -2894,6 +2933,25 @@ function cloudSyncNow(){
         var cloudDailyFp = fingerprintList(cloudDailies);
         var cloudPhotos = photoRows.map(rowToPhoto).filter(function(p){ return p; });
         var cloudPhotoFp = fingerprintList(cloudPhotos);
+        // 健康日志：从独立表拉取（替代原来 couples.period_settings.dashboardLogs 的 JSON 大字段）
+        var cloudHealthLogs = healthRows.map(rowToHealthLog).filter(function(h){ return h; });
+        var cloudHealthLogsMigrated = (cloudHealthLogs.length > 0);
+        var cloudHealthLogsOld = {};
+        try {
+            if(coupleRow && coupleRow.period_settings){
+                var _ps = JSON.parse(coupleRow.period_settings);
+                if(_ps.dashboardLogs){ cloudHealthLogsOld = _ps.dashboardLogs; }
+            }
+        } catch(e){}
+        var cloudHealthMergedList = cloudHealthLogs.slice();
+        if(!cloudHealthLogsMigrated){
+            Object.keys(cloudHealthLogsOld).forEach(function(date){
+                Object.keys(cloudHealthLogsOld[date] || {}).forEach(function(label){
+                    cloudHealthMergedList.push({ date: date, label: label, value: cloudHealthLogsOld[date][label] });
+                });
+            });
+        }
+        var cloudHealthFp = cloudFingerprintHealthLogs(cloudHealthMergedList);
 
         // 共享墓碑：本地 ∪ 云端(couples.tombstones) 取并集，合并时排除（防止删除被"云端∪本地"并集复活）。
         // 必须叠加云端墓碑：否则对方设备会用自己的本地旧数据把已删项重新插入。
@@ -2906,6 +2964,7 @@ function cloudSyncNow(){
         var tombPeriods = tomb.periodRecords || {};
         var tombDailies = tomb.dailies || {};
         var tombPhotos = tomb.photos || {};
+        var tombHealthLogs = tomb.healthLogs || {};
 
         // = 合并纪念日（云端 ∪ 本地，按唯一键 id 去重） =
         var memMap = {};
@@ -2961,6 +3020,25 @@ function cloudSyncNow(){
         (DATA.photos || []).forEach(function(p){ if(p && p.id != null && !tombPhotos[p.id]){ photoMap[p.id] = p; } });
         DATA.photos = Object.keys(photoMap).map(function(k){ return photoMap[k]; }).filter(function(p){ return p; });
 
+        // = 合并健康日志：云端 ∪ 本地（按 (date, label) 唯一键去重）=
+        var healthKey = function(h){ return (h.date || '') + '|' + (h.label || ''); };
+        var healthMap = {};
+        cloudHealthMergedList.forEach(function(h){
+            if(!h) return;
+            var k = healthKey(h);
+            if(tombHealthLogs[k]) return;
+            healthMap[k] = h;
+        });
+        var localHealthList = dashboardLogsToList(DATA.dashboardLogs);
+        localHealthList.forEach(function(h){
+            if(!h) return;
+            var k = healthKey(h);
+            if(tombHealthLogs[k]) return;
+            healthMap[k] = h;
+        });
+        var mergedHealthList = Object.keys(healthMap).map(function(k){ return healthMap[k]; });
+        DATA.dashboardLogs = listToDashboardLogs(mergedHealthList);
+
         // = 经期设置 + AI Key + 外观：一人配置两人共享 =
         var cloudSettings = null;
         try { if(coupleRow && coupleRow.period_settings){ cloudSettings = JSON.parse(coupleRow.period_settings); } } catch(e){}
@@ -2976,7 +3054,7 @@ function cloudSyncNow(){
             DATA.periodSettings.periodAutoCycle = DATA.periodAutoCycle || false;
             DATA.periodSettings.periodAutoDuration = DATA.periodAutoDuration || false;
             DATA.periodSettings.dashboardItems = DATA.dashboardItems || [];
-            DATA.periodSettings.dashboardLogs = DATA.dashboardLogs || {};
+            DATA.periodSettings.dashboardLogs = {};
                 DATA.periodSettings.users = DATA.users || [];
             DATA.periodSettings.aiChatBg = DATA.aiChatBg || 'light';
             DATA.periodSettings.users = DATA.users || [];
@@ -2999,7 +3077,7 @@ function cloudSyncNow(){
                 DATA.periodSettings.periodAutoCycle = DATA.periodAutoCycle || false;
                 DATA.periodSettings.periodAutoDuration = DATA.periodAutoDuration || false;
                 DATA.periodSettings.dashboardItems = DATA.dashboardItems || [];
-                DATA.periodSettings.dashboardLogs = DATA.dashboardLogs || {};
+                DATA.periodSettings.dashboardLogs = {};
                 DATA.periodSettings.aiChatBg = DATA.aiChatBg || 'light';
                 DATA.periodSettings.users = DATA.users || [];
                 ['--theme-card','--theme-tint-l','--theme-tint-m','--theme-tint-d'].forEach(function(v){
@@ -3021,17 +3099,7 @@ function cloudSyncNow(){
                 if(cloudSettings.periodAutoDuration != null){ DATA.periodAutoDuration = cloudSettings.periodAutoDuration; }
                 // 仪表盘自定义项
                 try { if(cloudSettings.dashboardItems){ var _ci=cloudSettings.dashboardItems||[]; var _di=DATA.dashboardItems||[]; var _seen={}; var _merged=[]; _di.forEach(function(it){ if(it && it.label && !_seen[it.label]){ _seen[it.label]=true; _merged.push(it); } }); _ci.forEach(function(it){ if(it && it.label && !_seen[it.label]){ _seen[it.label]=true; _merged.push(it); } }); DATA.dashboardItems=_merged; } } catch(e){}
-                try { if(cloudSettings.dashboardLogs){
-                    var _cl = cloudSettings.dashboardLogs || {};
-                    var _dl = DATA.dashboardLogs || {};
-                    var _merged = {};
-                    Object.keys(_cl).forEach(function(day){ _merged[day] = Object.assign({}, _cl[day] || {}); });
-                    Object.keys(_dl).forEach(function(day){
-                        if(!_merged[day]) _merged[day] = {};
-                        Object.assign(_merged[day], _dl[day] || {});
-                    });
-                    DATA.dashboardLogs = _merged;
-                } } catch(e){}
+
                 (DATA.dashboardItems||[]).forEach(function(it){ var _t=new Date(); var _ts=_t.getFullYear()+'-'+pad(_t.getMonth()+1)+'-'+pad(_t.getDate()); try{ it.val = (DATA.dashboardLogs&&DATA.dashboardLogs[_ts]&&DATA.dashboardLogs[_ts][it.label])||it.val||''; }catch(e2){} });
                 try { if(cloudSettings.users){ DATA.users = cloudSettings.users; } } catch(e){}
                 ['--theme-card','--theme-tint-l','--theme-tint-m','--theme-tint-d'].forEach(function(v){
@@ -3045,7 +3113,7 @@ function cloudSyncNow(){
                 if((DATA.periodAutoCycle||false) !== (cloudSettings.periodAutoCycle||false)) settingsChanged = true;
                 if((DATA.periodAutoDuration||false) !== (cloudSettings.periodAutoDuration||false)) settingsChanged = true;
                 if(JSON.stringify(DATA.dashboardItems||[]) !== JSON.stringify(cloudSettings.dashboardItems||[])) settingsChanged = true;
-                if(JSON.stringify(DATA.dashboardLogs||{}) !== JSON.stringify(cloudSettings.dashboardLogs||{})) settingsChanged = true;
+
                 if(JSON.stringify(DATA.users||[]) !== JSON.stringify(cloudSettings.users||[])) settingsChanged = true;
                 ['--theme-card','--theme-tint-l','--theme-tint-m','--theme-tint-d'].forEach(function(v){
                     if((DATA['locked_'+v]||'') !== (cloudSettings['locked_'+v]||'')) settingsChanged = true;
@@ -3059,7 +3127,7 @@ function cloudSyncNow(){
                 DATA.periodSettings.periodAutoCycle = DATA.periodAutoCycle || false;
                 DATA.periodSettings.periodAutoDuration = DATA.periodAutoDuration || false;
                 DATA.periodSettings.dashboardItems = DATA.dashboardItems || [];
-                DATA.periodSettings.dashboardLogs = DATA.dashboardLogs || {};
+                DATA.periodSettings.dashboardLogs = {};
                 ['--theme-card','--theme-tint-l','--theme-tint-m','--theme-tint-d'].forEach(function(v){
                     DATA.periodSettings['locked_'+v] = DATA['locked_'+v] || '';
                 });
@@ -3121,17 +3189,22 @@ function cloudSyncNow(){
         if(typeof applyAiBg === 'function'){ applyAiBg(DATA.aiChatBg || 'light', true); }
         refreshAll();
 
-        // 合并后与云端一致且起始日期/经期/墓碑均无变化 → 无需回写
+        // 合并后与云端一致且起始日期/经期/健康日志/墓碑均无变化 → 无需回写
         var writeFp = cloudFingerprint(DATA.anniversaries, DATA.chats);
         var writePeriodFp = cloudFingerprintPeriods(listToMap(DATA.periodRecords, 'start'));
         var writeDailyFp = fingerprintList(DATA.dailies);
         var writePhotoFp = fingerprintList(DATA.photos);
+        var writeHealthFp = cloudFingerprintHealthLogs(dashboardLogsToList(DATA.dashboardLogs));
         var memSame = (writeFp === cloudFp);
         var periodSame = (writePeriodFp === cloudPeriodFp);
         var dailySame = (writeDailyFp === cloudDailyFp);
         var photoSame = (writePhotoFp === cloudPhotoFp);
+        var healthSame = (writeHealthFp === cloudHealthFp);
         var tombChanged = (JSON.stringify(tomb) !== JSON.stringify(mergeTombstones(cloudTomb, {})));
-        if(memSame && periodSame && dailySame && photoSame && !startChanged && !settingsChanged && !chatBgChanged && !tombChanged){ return null; }
+        var oldDashboardLogsStillInSettings = false;
+        try { if(cloudSettings && JSON.stringify(cloudSettings.dashboardLogs || {}) !== '{}') oldDashboardLogsStillInSettings = true; } catch(e){}
+        var needClearOldDashboardLogs = oldDashboardLogsStillInSettings && cloudHealthLogsMigrated;
+        if(memSame && periodSame && dailySame && photoSame && healthSame && !startChanged && !settingsChanged && !chatBgChanged && !tombChanged && !needClearOldDashboardLogs){ return null; }
 
         // 回写：起始日期/经期设置/留言背景/墓碑变了则先更新 couples
         var coupleUpdate = {};
@@ -3202,6 +3275,18 @@ function cloudSyncNow(){
                     return null;
                 }));
             }
+            if(!healthSame || needClearOldDashboardLogs){
+                var delH = sb.from('health_logs').delete().eq('couple_id', coupleId);
+                tasks.push(delH.then(function(){
+                    var tombHealth = tomb.healthLogs || {};
+                    var filteredHealth = dashboardLogsToList(DATA.dashboardLogs).filter(function(h){
+                        return !tombHealth[(h.date || '') + '|' + (h.label || '')];
+                    });
+                    if(!filteredHealth.length) return null;
+                    var insH = filteredHealth.map(function(h){ return healthLogToRow(h, coupleId); });
+                    return sb.from('health_logs').insert(insH);
+                }));
+            }
             return Promise.all(tasks);
         });
     }).then(function(){
@@ -3262,7 +3347,7 @@ function cloudDeleteByLocalId(table, jsonCol, localId){
 function mergeTombstones(a, b){
     var out = {};
     a = a || {}; b = b || {};
-    ['anniversaries','chats','dailies','photos','periodRecords'].forEach(function(k){
+    ['anniversaries','chats','dailies','photos','periodRecords','healthLogs'].forEach(function(k){
         out[k] = {};
         var ak = a[k] || {}, bk = b[k] || {};
         for(var key in ak){ out[k][key] = true; }
@@ -7416,6 +7501,9 @@ window.saveDashTrackLog = function(idx){
     if(val){
         DATA.dashboardLogs[todayStr][item.label] = val;
         item.val = val;
+        // 新增：清除墓碑（防止之前删过又重新加的被旧墓碑挡住）
+        var _hk = todayStr + '|' + item.label;
+        if(DATA._tombstones && DATA._tombstones.healthLogs){ delete DATA._tombstones.healthLogs[_hk]; }
     } else {
         delete DATA.dashboardLogs[todayStr][item.label];
         if(Object.keys(DATA.dashboardLogs[todayStr]).length === 0) delete DATA.dashboardLogs[todayStr];
@@ -7438,6 +7526,8 @@ window.deleteDashTrackLog = function(idx, date){
     if(!DATA.dashboardLogs || !DATA.dashboardLogs[date] || !DATA.dashboardLogs[date][item.label]) return;
     delete DATA.dashboardLogs[date][item.label];
     if(Object.keys(DATA.dashboardLogs[date]).length === 0) delete DATA.dashboardLogs[date];
+    // 标记墓碑：防止同步时被"云端∪本地"并集复活
+    tombstoneMark('healthLogs', date + '|' + item.label);
     var today = new Date();
     var todayStr = today.getFullYear() + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
     if(date === todayStr){ item.val = ''; }
